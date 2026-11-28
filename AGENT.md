@@ -13,9 +13,11 @@ un web server e pubblicato in modo incrementale via FTP da GitHub Actions — ve
 index.html            # Homepage
 cv.html               # Curriculum Vitae
 privacy-policy.html   # Privacy policy
+articles.html         # Indice degli articoli
+post/                 # Una pagina HTML per articolo
 assets/css/input.css  # Sorgente Tailwind (NON pubblicato)
 assets/css/main.css   # CSS generato e minificato (pubblicato)
-assets/js/            # theme.js, cookie-consent.js
+assets/js/            # theme.js, i18n.js, cookie-consent.js
 assets/img/           # Immagini
 backlog/              # Schede di lavoro (NON pubblicate)
 bak/                  # Backup di lavoro (NON pubblicati)
@@ -29,9 +31,53 @@ npm run dev     # watcher Tailwind
 npm run build   # genera assets/css/main.css minificato
 ```
 
+`content` in `tailwind.config.js` è `['./*.html', './post/*.html']`: la seconda voce serve,
+altrimenti le classi usate solo dalle pagine in `post/` non finiscono nel CSS compilato e gli
+articoli escono senza stile.
+
 `assets/css/main.css` è committato nel repo **ma il deploy non si fida di quella copia**: il
 workflow rigenera il CSS in CI prima di caricarlo (vedi sotto). Resta comunque buona pratica
 lanciare `npm run build` prima di committare, così la copia in repo non divergere dall'HTML.
+
+---
+
+## Sezione articoli
+
+`articles.html` è l'indice, `post/<slug>.html` sono gli articoli. Non c'è nessun generatore
+statico e nessun database: l'indice è mantenuto a mano.
+
+**Per aggiungere un articolo** servono quattro passi, tutti obbligatori:
+
+1. creare `post/<slug>.html` partendo da un articolo esistente come template;
+2. aggiungere la `<article>` della card in cima alla griglia di `articles.html` (ordine
+   cronologico inverso) e la voce in `blogPost[]` del JSON-LD `Blog` della stessa pagina;
+3. aggiungere le due chiavi i18n di data e tempo di lettura in `assets/js/i18n.js`, per `it` e
+   per `en` (vedi sotto);
+4. aggiungere l'URL in `sitemap.xml` e in `llms.txt`.
+
+### Tipografia del corpo (`.article-body`)
+
+**Il plugin `@tailwindcss/typography` non è installato.** Le classi `prose-*` presenti in
+`privacy-policy.html` non generano quindi nessuna regola: quella pagina è impaginata con gli
+stili di default del browser. È un difetto noto, non un modello da copiare.
+
+Il corpo degli articoli usa invece `.article-body`, definita a mano con `@apply` in
+`assets/css/input.css`: copre `h2`/`h3`, paragrafi, liste, link, `strong`, `code`, `pre`,
+`blockquote`, tabelle e `hr`, in light e dark mode. Resta dentro il build Tailwind e non
+aggiunge dipendenze.
+
+### Traduzione: cosa è tradotto e cosa no
+
+La *cornice* delle pagine articoli è bilingue (navbar, breadcrumb, footer, titolo e
+sottotitolo dell'indice, CTA delle card, date, tempi di lettura). **Il contenuto degli
+articoli no**: titoli, abstract e corpo sono in italiano e restano nell'HTML senza attributi
+`data-i18n`, così il dizionario non promette una traduzione che non esiste.
+
+Per ogni articolo pubblicato servono comunque due chiavi per lingua — `articles.postN.date` e
+`articles.postN.reading` per la card, `post.<nome>.date` e `post.<nome>.reading` per la pagina.
+Le pagine in `post/` non definiscono `meta.title.*` / `meta.description.*`: `data-i18n-page` vale
+`post` e, non trovando la chiave, `applyLang()` lascia intatti `<title>` e description. È voluto,
+perché i meta di un articolo sono specifici di quell'articolo e non di tutta la cartella.
 
 ---
 

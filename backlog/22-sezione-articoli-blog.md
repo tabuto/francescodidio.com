@@ -51,12 +51,12 @@ Ogni card deve mostrare:
 
 ### Criteri di accettazione
 
-- [ ] Lista articoli in ordine cronologico inverso (più recente in cima)
-- [ ] Card responsive con hover state coerente col design system
-- [ ] Breadcrumb visibile
-- [ ] Link "← Home" nella navbar
-- [ ] SEO: title, description, canonical, OG, Twitter Card
-- [ ] `robots: index, follow`
+- [x] Lista articoli in ordine cronologico inverso (più recente in cima)
+- [x] Card responsive con hover state coerente col design system
+- [x] Breadcrumb visibile
+- [x] Link "← Home" nella navbar
+- [x] SEO: title, description, canonical, OG, Twitter Card
+- [x] `robots: index, follow`
 
 ---
 
@@ -132,15 +132,15 @@ Ogni pagina post deve includere:
 
 ### Criteri di accettazione
 
-- [ ] `<article>` semantico con header/section/footer interni
-- [ ] `<h1>` unico per pagina
-- [ ] `<time>` con attributo `datetime` corretto
-- [ ] Breadcrumb con JSON-LD `BreadcrumbList` aggiornato (Home → Articoli → Titolo)
-- [ ] JSON-LD `Article` completo
-- [ ] SEO: title, description, canonical, OG, Twitter Card specifici per ogni post
-- [ ] Link "← Tutti gli articoli" verso `articles.html`
-- [ ] Stima tempo di lettura visibile
-- [ ] Supporto `<code>` e `<blockquote>` stilizzati con Tailwind prose
+- [x] `<article>` semantico con header/section/footer interni
+- [x] `<h1>` unico per pagina
+- [x] `<time>` con attributo `datetime` corretto
+- [x] Breadcrumb con JSON-LD `BreadcrumbList` aggiornato (Home → Articoli → Titolo)
+- [x] JSON-LD `Article` completo
+- [x] SEO: title, description, canonical, OG, Twitter Card specifici per ogni post
+- [x] Link "← Tutti gli articoli" verso `articles.html`
+- [x] Stima tempo di lettura visibile
+- [x] Supporto `<code>` e `<blockquote>` stilizzati con Tailwind prose
 
 ---
 
@@ -174,3 +174,25 @@ Come parte dell'esecuzione di questo task, creare il primo articolo:
 - **Aggiornamento indice**: per aggiungere un articolo basta aggiungere la card in `articles.html` e creare il file in `post/`
 - **Dark mode**: ereditata da `theme.js` già presente, zero configurazione aggiuntiva
 - **Cookie banner**: `cookie-consent.js` incluso in tutte le pagine come per le altre
+
+---
+
+## Esito
+
+Completato il 28 novembre 2026 sul branch `feat/task-22-sezione-articoli`.
+
+**Scostamenti dalla scheda:**
+
+- **`prose` Tailwind non era utilizzabile.** Il plugin `@tailwindcss/typography` non è
+  installato, quindi le classi `prose-*` di `privacy-policy.html` non generano nulla: quella
+  pagina è impaginata con i default del browser. Il corpo degli articoli usa invece
+  `.article-body`, definita con `@apply` in `assets/css/input.css` — stesso risultato, nessuna
+  dipendenza nuova, nessun impatto sulle pagine esistenti.
+- **`tailwind.config.js`**: aggiunto `'./post/*.html'` a `content`, altrimenti le classi usate
+  solo dagli articoli non finiscono nel CSS compilato.
+- **i18n**: la scheda non ne parla, ma il sito ha un toggle IT/EN su ogni pagina. È tradotta la
+  cornice (navbar, breadcrumb, footer, intestazione dell'indice, CTA, date, tempi di lettura);
+  **non** il contenuto degli articoli, che resta in italiano.
+- **Titolo SEO**: il titolo dell'articolo supera i 60 caratteri richiesti, quindi `<title>` usa
+  una forma breve («Sito personale in 4 ore con AI e Spec-Driven», 44 caratteri) mentre l'`<h1>`
+  porta il titolo per esteso.

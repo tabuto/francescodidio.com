@@ -14,6 +14,8 @@ var I18N = {
     'meta.description.index': 'Francesco di Dio, Technical Manager ed Engineering Leader. Esperto in GenAI, Spec-Driven, Java/Quarkus, OAuth2/OIDC. Portfolio, CV e contatti.',
     'meta.title.cv':          'CV — Francesco di Dio · Technical Manager',
     'meta.description.cv':    'Curriculum vitae di Francesco di Dio, Technical Manager ed Engineering Leader specializzato in Java, Quarkus, OAuth2/OIDC e sviluppo GenAI Spec-Driven.',
+    'meta.title.articles':     'Articoli — Francesco di Dio',
+    'meta.description.articles': 'Articoli di Francesco di Dio su GenAI, sviluppo Spec-Driven, architetture software e automazione dei processi di delivery.',
     'meta.title.privacy':     'Privacy Policy — Francesco di Dio',
     'meta.description.privacy': 'Privacy Policy di francescodidio.com. Informazioni sul trattamento dei dati personali degli utenti ai sensi del GDPR.',
     'meta.og.locale': 'it_IT',
@@ -24,6 +26,7 @@ var I18N = {
     /* ─── NAVBAR (index) ─── */
     'nav.about':     'About',
     'nav.portfolio': 'Portfolio',
+    'nav.articles':  'Articoli',
     'nav.cv':        'CV',
     'nav.contact':   'Contatti',
 
@@ -253,6 +256,44 @@ var I18N = {
     'privacy.footer.cv': 'CV',
     'privacy.footer.privacy': 'Privacy',
 
+    /* ─── ARTICOLI: indice (articles.html) e pagine post/ ─── */
+    'breadcrumb.home':     'Home',
+    'breadcrumb.articles': 'Articoli',
+
+    'articles.nav.home':     '← Home',
+    'articles.nav.articles': 'Articoli',
+    'articles.nav.cv':       'CV',
+
+    'articles.page.label':    'Blog',
+    'articles.page.h1':       'Articoli',
+    'articles.page.subtitle': 'Appunti di lavoro su GenAI, sviluppo Spec-Driven e automazione della delivery: come li applico davvero, con numeri e passi falsi inclusi.',
+
+    'articles.card.cta': 'Leggi',
+
+    /* Titoli e abstract degli articoli NON sono tradotti: i post sono in
+       italiano, quindi restano nell'HTML. Qui solo data e tempo di lettura,
+       una coppia di chiavi per ogni articolo pubblicato. */
+    'articles.post1.date':    '28 novembre 2026',
+    'articles.post1.reading': '6 min di lettura',
+
+    'articles.footer.credit':   'Realizzato con amore, IA, HTML5 + Tailwind CSS',
+    'articles.footer.home':     'Home',
+    'articles.footer.articles': 'Articoli',
+    'articles.footer.cv':       'CV',
+    'articles.footer.privacy':  'Privacy',
+
+    'post.sito.date':    '28 novembre 2026',
+    'post.sito.reading': '6 min di lettura',
+    'post.nav.all':      'Tutti gli articoli',
+    'post.nav.oldest':   'Questo \u00e8 l\'articolo pi\u00f9 recente.',
+
+    /* ─── Voci "Articoli" aggiunte alle pagine esistenti ─── */
+    'footer.articles':           'Articoli',
+    'cv.page.nav.articles':      'Articoli',
+    'cv.page.footer.articles':   'Articoli',
+    'privacy.page.nav.articles': 'Articoli',
+    'privacy.footer.articles':   'Articoli',
+
     /* ─── COOKIE CONSENT BANNER ─── */
     'cc.dialog.label': 'Preferenze cookie',
     'cc.close.label': 'Chiudi e rifiuta tutti i cookie',
@@ -271,6 +312,8 @@ var I18N = {
     'meta.description.index': 'Francesco di Dio, Technical Manager and Engineering Leader. Expert in GenAI, Spec-Driven, Java/Quarkus, OAuth2/OIDC. Portfolio, resume and contacts.',
     'meta.title.cv':          'Resume — Francesco di Dio · Technical Manager',
     'meta.description.cv':    'Resume of Francesco di Dio, Technical Manager and Engineering Leader specialised in Java, Quarkus, OAuth2/OIDC and GenAI Spec-Driven development.',
+    'meta.title.articles':     'Articles — Francesco di Dio',
+    'meta.description.articles': 'Articles by Francesco di Dio on GenAI, Spec-Driven development, software architecture and delivery automation.',
     'meta.title.privacy':     'Privacy Policy — Francesco di Dio',
     'meta.description.privacy': 'Privacy Policy for francescodidio.com. Information on the processing of personal data under GDPR.',
     'meta.og.locale': 'en_US',
@@ -281,6 +324,7 @@ var I18N = {
     /* ─── NAVBAR (index) ─── */
     'nav.about':     'About',
     'nav.portfolio': 'Portfolio',
+    'nav.articles':  'Articles',
     'nav.cv':        'CV',
     'nav.contact':   'Contact',
 
@@ -509,6 +553,44 @@ var I18N = {
     'privacy.footer.home': 'Home',
     'privacy.footer.cv': 'CV',
     'privacy.footer.privacy': 'Privacy',
+
+    /* ─── ARTICLES: index (articles.html) and post/ pages ─── */
+    'breadcrumb.home':     'Home',
+    'breadcrumb.articles': 'Articles',
+
+    'articles.nav.home':     '← Home',
+    'articles.nav.articles': 'Articles',
+    'articles.nav.cv':       'Resume',
+
+    'articles.page.label':    'Blog',
+    'articles.page.h1':       'Articles',
+    'articles.page.subtitle': 'Field notes on GenAI, Spec-Driven development and delivery automation: how I actually apply them, numbers and missteps included. The articles themselves are written in Italian.',
+
+    'articles.card.cta': 'Read',
+
+    /* Article titles and abstracts are NOT translated: the posts are in
+       Italian, so they stay in the HTML. Only date and reading time here,
+       one pair of keys per published article. */
+    'articles.post1.date':    'November 28, 2026',
+    'articles.post1.reading': '6 min read',
+
+    'articles.footer.credit':   'Built with love, AI, HTML5 + Tailwind CSS',
+    'articles.footer.home':     'Home',
+    'articles.footer.articles': 'Articles',
+    'articles.footer.cv':       'Resume',
+    'articles.footer.privacy':  'Privacy',
+
+    'post.sito.date':    'November 28, 2026',
+    'post.sito.reading': '6 min read',
+    'post.nav.all':      'All articles',
+    'post.nav.oldest':   'This is the most recent article.',
+
+    /* ─── "Articles" entries added to the existing pages ─── */
+    'footer.articles':           'Articles',
+    'cv.page.nav.articles':      'Articles',
+    'cv.page.footer.articles':   'Articles',
+    'privacy.page.nav.articles': 'Articles',
+    'privacy.footer.articles':   'Articles',
 
     /* ─── COOKIE CONSENT BANNER ─── */
     'cc.dialog.label': 'Cookie preferences',

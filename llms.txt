@@ -32,7 +32,12 @@
 
 - [Homepage — Profilo, Portfolio, CV, Contatti](https://francescodidio.com/)
 - [Curriculum Vitae completo](https://francescodidio.com/cv.html)
+- [Articoli — indice del blog](https://francescodidio.com/articles.html)
 - [Privacy Policy](https://francescodidio.com/privacy-policy.html)
+
+### Articoli
+
+- [Come ho realizzato il mio sito personale in 4 ore con AI e approccio Spec-Driven](https://francescodidio.com/post/sito-personale-ai-spec-driven.html) — 28 novembre 2026. Diario di bordo della costruzione di questo sito con approccio spec-driven assistito da AI: specifiche prima del codice, 21 task generati dalle specs, un commit atomico per task. Numeri, stime di costo in token e passi falsi inclusi.
 
 ### Profili esterni
 
