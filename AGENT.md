@@ -90,7 +90,7 @@ che carica via FTPS **solo i file modificati** usando `SamKirkland/FTP-Deploy-Ac
 
 | Trigger | Comportamento |
 |---|---|
-| `push` su `main` | deploy reale su `./`, protocollo **`ftp` in chiaro**, log `standard` |
+| `push` su `main` | deploy reale su `./`, protocollo **`ftps`** con `security: strict`, log `standard` |
 | `workflow_dispatch` | avvio manuale dalla tab *Actions*, con gli input qui sotto |
 
 Input del run manuale:
@@ -99,10 +99,16 @@ Input del run manuale:
   pochi secondi: se un run "riuscito" è durato 2-3 secondi, non ha pubblicato niente.
 - **`server_dir`** (string, default `_deploytest/`) — cartella remota di destinazione, deve
   finire con `/`. `./` pubblica sul sito reale.
-- **`protocol`** (choice, default `ftp`) — su questo hosting **solo `ftp` funziona**: `ftps` ha
-  il canale dati rifiutato e `ftps-legacy` la porta 990 chiusa. Vedi il guasto noto piu' sotto.
+- **`protocol`** (choice, default `ftps`) — `ftps` e' TLS esplicito sulla 21 ed e' il protocollo
+  di produzione: funziona, ma **solo insieme a `security: strict`** e col secret `FTP_SERVER`
+  impostato all'hostname del certificato. `ftp` in chiaro resta selezionabile come ripiego
+  diagnostico; `ftps-legacy` no, ha la porta 990 chiusa. Vedi *Il deploy cifrato funziona* piu' sotto.
 - **`port`** (string, default vuoto) — vuoto significa il default dell'action, la 21. Serve solo
   per `ftps-legacy`, che vuole la 990.
+- **`security`** (choice, default `strict`) — `strict` e' `rejectUnauthorized: true` e pretende un
+  certificato valido: **va insieme a `ftps`**, perche' senza un host autenticato Node rifiuta di
+  riusare la sessione TLS sul canale dati e il trasferimento fallisce. `loose` la ignora e serve
+  solo in diagnosi, col protocollo in chiaro.
 - **`log_level`** (choice, default `standard`) — `verbose` stampa il dialogo FTP comando per
   comando, indispensabile per diagnosticare i fallimenti.
 
