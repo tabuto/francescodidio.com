@@ -37,6 +37,7 @@
 
 ### Articoli
 
+- [Una memoria condivisa per i miei agenti: homelab, MemServer e /reflect](https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html) — 28 novembre 2026. Come ha costruito una memoria unica per i suoi agenti AI: server MCP open source (mcp-local-memory) su un portatile HP 650 del 2012 con Ubuntu e Docker, SQLite con FTS5 e sqlite-vec, accesso da ogni macchina e dal telefono via Tailscale Funnel, e il plugin fact-reflect con il comando /reflect per decidere cosa entra in memoria.
 - [Come ho realizzato il mio sito personale in 4 ore con AI e approccio Spec-Driven](https://francescodidio.com/post/sito-personale-ai-spec-driven.html) — 28 novembre 2026. Diario di bordo della costruzione di questo sito con approccio spec-driven assistito da AI: specifiche prima del codice, 21 task generati dalle specs, un commit atomico per task. Numeri, stime di costo in token e passi falsi inclusi.
 
 ### Profili esterni

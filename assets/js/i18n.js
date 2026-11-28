@@ -276,6 +276,8 @@ var I18N = {
     'articles.post1.date':    '28 novembre 2026',
     'articles.post1.reading': '6 min di lettura',
 
+    'articles.post2.date':    '28 novembre 2026',
+    'articles.post2.reading': '9 min di lettura',
     'articles.footer.credit':   'Realizzato con amore, IA, HTML5 + Tailwind CSS',
     'articles.footer.home':     'Home',
     'articles.footer.articles': 'Articoli',
@@ -284,8 +286,11 @@ var I18N = {
 
     'post.sito.date':    '28 novembre 2026',
     'post.sito.reading': '6 min di lettura',
+    'post.memoria.date':    '28 novembre 2026',
+    'post.memoria.reading': '9 min di lettura',
     'post.nav.all':      'Tutti gli articoli',
-    'post.nav.oldest':   'Questo \u00e8 l\'articolo pi\u00f9 recente.',
+    'post.nav.newer':    'Articolo pi\u00f9 recente',
+    'post.nav.older':    'Articolo precedente',
 
     /* ─── Voci "Articoli" aggiunte alle pagine esistenti ─── */
     'footer.articles':           'Articoli',
@@ -574,6 +579,8 @@ var I18N = {
     'articles.post1.date':    'November 28, 2026',
     'articles.post1.reading': '6 min read',
 
+    'articles.post2.date':    'November 28, 2026',
+    'articles.post2.reading': '9 min read',
     'articles.footer.credit':   'Built with love, AI, HTML5 + Tailwind CSS',
     'articles.footer.home':     'Home',
     'articles.footer.articles': 'Articles',
@@ -582,8 +589,11 @@ var I18N = {
 
     'post.sito.date':    'November 28, 2026',
     'post.sito.reading': '6 min read',
+    'post.memoria.date':    'November 28, 2026',
+    'post.memoria.reading': '9 min read',
     'post.nav.all':      'All articles',
-    'post.nav.oldest':   'This is the most recent article.',
+    'post.nav.newer':    'Newer article',
+    'post.nav.older':    'Older article',
 
     /* ─── "Articles" entries added to the existing pages ─── */
     'footer.articles':           'Articles',

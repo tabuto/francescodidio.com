@@ -459,13 +459,13 @@ security_storage:      granted</code></pre>
       <!-- ─── FOOTER ARTICOLO ─── -->
       <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
         <nav aria-label="Navigazione fra gli articoli" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
-          <a href="../articles.html" class="inline-flex items-center gap-2 font-semibold text-brand-700 dark:text-brand-400 hover:gap-3 transition-all">
+          <a href="memoria-condivisa-agenti-mcp.html" class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
             <span aria-hidden="true">←</span>
-            <span data-i18n="post.nav.all">Tutti gli articoli</span>
+            <span data-i18n="post.nav.newer">Articolo più recente</span>
           </a>
-          <p class="text-gray-500 dark:text-gray-400" data-i18n="post.nav.oldest">
-            Questo è l'articolo più recente.
-          </p>
+          <a href="../articles.html" class="order-first sm:order-none font-semibold text-brand-700 dark:text-brand-400 hover:underline underline-offset-4" data-i18n="post.nav.all">Tutti gli articoli</a>
+          <!-- nessun articolo precedente: slot vuoto, tiene l'allineamento -->
+          <span class="hidden sm:block" aria-hidden="true"></span>
         </nav>
       </footer>
 
