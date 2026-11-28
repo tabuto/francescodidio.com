@@ -439,7 +439,6 @@ security_storage:      granted</code></pre>
         <p>E quello che non rifarei allo stesso modo:</p>
 
         <ul>
-          <li><strong>Lasciare un placeholder e dimenticarlo.</strong> <code>og-image.png</code> è rimasto a 0 byte fino al deploy, e le anteprime dei link condivisi erano rotte. Un file vuoto non fallisce nessun controllo: va messo in checklist o non esiste.</li>
           <li><strong>Fidarsi del QA "a occhio".</strong> Il task 20 — Lighthouse e cross-browser — è l'unico che non si automatizza con un agente, ed è l'unico che ho rinviato.</li>
           <li><strong>Rimandare il deploy a dopo.</strong> La pubblicazione è arrivata molto più tardi e si è portata dietro una giornata intera di diagnosi FTP. Se l'avessi fatta al task 01, con una pagina vuota, l'avrei scoperto quando non costava niente.</li>
         </ul>
