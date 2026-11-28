@@ -48,3 +48,96 @@
     border-width: 0;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Tipografia del corpo degli articoli (.article-body)
+   Il plugin @tailwindcss/typography NON e' installato: le classi
+   `prose-*` presenti in privacy-policy.html non generano nulla.
+   Qui la tipografia e' definita a mano con @apply, cosi' resta
+   dentro il build Tailwind e non aggiunge dipendenze.
+   ───────────────────────────────────────────────────────────── */
+@layer components {
+  .article-body {
+    @apply text-[1.0625rem] leading-relaxed text-gray-700 dark:text-gray-300;
+  }
+
+  .article-body > * + * {
+    @apply mt-5;
+  }
+
+  .article-body h2 {
+    @apply mt-12 mb-4 pb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white
+           border-b border-gray-200 dark:border-gray-800;
+  }
+
+  .article-body h3 {
+    @apply mt-8 mb-2 text-base font-bold tracking-tight text-gray-900 dark:text-white;
+  }
+
+  .article-body a {
+    @apply font-medium text-brand-700 dark:text-brand-400 underline underline-offset-2
+           decoration-brand-300 dark:decoration-brand-700
+           hover:decoration-brand-600 dark:hover:decoration-brand-400 transition-colors;
+  }
+
+  .article-body strong {
+    @apply font-semibold text-gray-900 dark:text-white;
+  }
+
+  .article-body ul {
+    @apply list-disc pl-6 space-y-2;
+  }
+
+  .article-body ol {
+    @apply list-decimal pl-6 space-y-2;
+  }
+
+  .article-body li::marker {
+    @apply text-gray-400 dark:text-gray-600;
+  }
+
+  .article-body blockquote {
+    @apply my-6 border-l-4 border-brand-400 dark:border-brand-600
+           bg-brand-50 dark:bg-brand-950/40 rounded-r-lg
+           py-3 pr-4 pl-5 italic text-gray-700 dark:text-gray-300;
+  }
+
+  .article-body blockquote > * + * {
+    @apply mt-3;
+  }
+
+  .article-body code {
+    @apply font-mono text-[0.875em] px-1.5 py-0.5 rounded
+           bg-gray-100 dark:bg-gray-800 text-brand-800 dark:text-brand-300;
+  }
+
+  .article-body pre {
+    @apply my-6 overflow-x-auto rounded-lg p-4
+           bg-gray-900 dark:bg-gray-900 border border-gray-800
+           text-sm leading-relaxed;
+  }
+
+  .article-body pre code {
+    @apply bg-transparent dark:bg-transparent p-0 text-gray-100 dark:text-gray-100 text-sm;
+  }
+
+  .article-body table {
+    @apply my-6 w-full text-sm border-collapse;
+  }
+
+  .article-body thead {
+    @apply border-b border-gray-300 dark:border-gray-700;
+  }
+
+  .article-body th {
+    @apply py-2 pr-4 text-left font-semibold text-gray-900 dark:text-white;
+  }
+
+  .article-body td {
+    @apply py-2 pr-4 align-top border-b border-gray-200 dark:border-gray-800;
+  }
+
+  .article-body hr {
+    @apply my-10 border-gray-200 dark:border-gray-800;
+  }
+}
