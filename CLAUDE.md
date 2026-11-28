@@ -19,3 +19,9 @@ deploy. [SPECS.md](./SPECS.md) contiene le specifiche del sito.
 - Le credenziali FTP esistono solo come secret del repository (`FTP_SERVER`, `FTP_USERNAME`,
   `FTP_PASSWORD`): non vanno scritte in nessun file né passate a comandi di shell.
 - Non lanciare run non-dry sul sito reale senza conferma esplicita.
+
+<!-- fact-reflect:start -->
+## Learned rules (fact-reflect)
+
+- Quando aggiorni la sintesi/bio del profilo, allinea sempre tutti i punti: index.html (About, hero, chip skill), assets/js/i18n.js (chiavi IT e EN), metadata di index.html e cv.html (meta description, Open Graph, Twitter, JSON-LD), llms.txt, assets/content.md e cv.html (profilo, esperienza attuale, competenze).
+<!-- fact-reflect:end -->
