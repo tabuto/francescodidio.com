@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" class="" data-page-lang="en" data-lang-alt="../memoria-condivisa-agenti-mcp.html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A shared memory for my AI agents</title>
+  <!-- SEO meta -->
+  <meta name="description" content="An MCP memory server on a 2012 laptop, reachable from every machine through Tailscale Funnel, and a skill that decides what gets remembered.">
+  <meta name="author" content="Francesco di Dio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html">
+  <link rel="alternate" hreflang="it" href="https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html" />
+  <link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html" />
+  <link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <!-- Open Graph -->
+  <meta property="og:title" content="A shared memory for my agents: homelab, MemServer and /reflect">
+  <meta property="og:description" content="An MCP memory server on a 2012 laptop, reachable from every machine through Tailscale Funnel, and a skill that decides what gets remembered.">
+  <meta property="og:image" content="https://francescodidio.com/assets/img/og-image.png">
+  <meta property="og:url" content="https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="article:published_time" content="2026-11-28">
+  <meta property="article:author" content="Francesco di Dio">
+  <meta property="article:section" content="AI">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Homelab">
+  <meta property="article:tag" content="Tailscale">
+  <meta property="article:tag" content="Spec-Driven">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tabuto83">
+  <meta name="twitter:title" content="A shared memory for my AI agents">
+  <meta name="twitter:description" content="An MCP memory server on a 2012 laptop, reachable from every machine through Tailscale Funnel, and a skill that decides what gets remembered.">
+  <meta name="twitter:image" content="https://francescodidio.com/assets/img/og-image.png">
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- Performance: preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/main.css?v=20261128">
+  <!-- Google Consent Mode v2 — default PRIMA di qualsiasi script GA -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage:    'denied',
+      ad_storage:           'denied',
+      ad_user_data:         'denied',
+      ad_personalization:   'denied',
+      functionality_storage:'granted',
+      security_storage:     'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <!-- Theme: deve stare in <head> per evitare FOUC -->
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "A shared memory for my agents: homelab, MemServer and /reflect",
+    "description": "An MCP memory server on a 2012 laptop, reachable from every machine through Tailscale Funnel, and a skill that decides what gets remembered.",
+    "datePublished": "2026-11-28",
+    "dateModified": "2026-11-28",
+    "inLanguage": "en",
+    "articleSection": "AI",
+    "keywords": "MCP, Model Context Protocol, homelab, Tailscale, SQLite, Claude Code, Spec-Driven",
+    "wordCount": 1788,
+    "timeRequired": "PT9M",
+    "image": "https://francescodidio.com/assets/img/og-image.png",
+    "author": {
+      "@type": "Person",
+      "name": "Francesco di Dio",
+      "url": "https://francescodidio.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Francesco di Dio",
+      "url": "https://francescodidio.com"
+    },
+    "url": "https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html"
+    },
+    "isPartOf": {
+      "@type": "Blog",
+      "name": "Articles — Francesco di Dio",
+      "url": "https://francescodidio.com/articles.html"
+    },
+    "translationOfWork": {
+      "@type": "Article",
+      "url": "https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html"
+    }
+  }
+  </script>
+  <!-- JSON-LD: Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://francescodidio.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https://francescodidio.com/articles.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "A shared memory for my agents: homelab, MemServer and /reflect",
+        "item": "https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 antialiased" data-i18n-page="post">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav
+    aria-label="Main navigation"
+    class="sticky top-0 z-50 bg-white/90 dark:bg-gray-950/90 backdrop-blur border-b border-gray-200 dark:border-gray-800"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo / nome -->
+        <a href="/" class="text-lg font-bold tracking-tight hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+          Francesco di Dio
+        </a>
+
+        <!-- Link navigazione desktop -->
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.home">← Home</a>
+          <a href="/articles.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.articles">Articles</a>
+          <a href="/cv.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.cv">Resume</a>
+        </div>
+
+        <!-- Destra: toggle tema + lingua + hamburger -->
+        <div class="flex items-center gap-2">
+
+          <!-- Toggle dark/light -->
+          <button
+            id="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Switch to dark theme"
+            class="p-2 rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          >
+            <svg class="dark:hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+            </svg>
+            <svg class="hidden dark:block w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+            </svg>
+          </button>
+
+          <!-- Language toggle -->
+          <button id="lang-toggle" onclick="toggleLang()" data-i18n-label="lang.toggle.label" aria-label="Passa all'italiano" class="px-2 py-1 rounded text-xs font-semibold border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"><span data-lang-label>IT</span></button>
+
+          <!-- Hamburger mobile -->
+          <button
+            id="nav-toggle"
+            onclick="document.getElementById('nav-mobile').classList.toggle('hidden')"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-mobile"
+            class="md:hidden p-2 rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          >
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu mobile -->
+      <div id="nav-mobile" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-3 text-sm font-medium pt-2 border-t border-gray-200 dark:border-gray-800">
+          <a href="/" onclick="document.getElementById('nav-mobile').classList.add('hidden')" class="py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.home">← Home</a>
+          <a href="/articles.html" onclick="document.getElementById('nav-mobile').classList.add('hidden')" class="py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.articles">Articles</a>
+          <a href="/cv.html" onclick="document.getElementById('nav-mobile').classList.add('hidden')" class="py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.cv">Resume</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN
+  ═══════════════════════════════════════════ -->
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <li>
+          <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="breadcrumb.home">Home</a>
+        </li>
+        <li aria-hidden="true" class="text-gray-300 dark:text-gray-700">/</li>
+        <li>
+          <a href="/articles.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="breadcrumb.articles">Articles</a>
+        </li>
+        <li aria-hidden="true" class="text-gray-300 dark:text-gray-700">/</li>
+        <li class="font-medium text-gray-700 dark:text-gray-300" aria-current="page">
+          A shared memory for my AI agents
+        </li>
+      </ol>
+    </nav>
+
+    <article>
+
+      <!-- ─── HEADER ARTICOLO ─── -->
+      <header class="mb-10 pb-8 border-b border-gray-200 dark:border-gray-800">
+
+        <!-- Categoria + tag -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-300">AI</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">MCP</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Homelab</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Tailscale</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Spec-Driven</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+          A shared memory for my agents: homelab, MemServer and <code class="font-mono text-[0.8em] align-middle">/reflect</code>
+        </h1>
+
+        <!-- Meta: data + tempo di lettura -->
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">
+          <time datetime="2026-11-28" data-i18n="post.memoria.date">November 28, 2026</time>
+          <span aria-hidden="true"> · </span>
+          <span data-i18n="post.memoria.reading">9 min read</span>
+        </p>
+
+        <!-- Abstract -->
+        <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          Three machines, a phone and a single memory that lives in my house rather than on an outside
+          service. How I built it: an MCP server on a 2012 laptop, access over Tailscale and a skill
+          that decides what is worth remembering.
+        </p>
+      </header>
+
+      <!-- ─── CORPO ─── -->
+      <section class="article-body">
+
+        <p>
+          At home I have three machines running Claude Code and a phone with the Claude app. Until
+          a few months ago each of them had its own memory: what I explained to an agent on the
+          MacBook, the agent on the server knew nothing about, and from the phone I started over
+          from scratch every time.
+        </p>
+
+        <p>
+          The goal was easy to state: <strong>a single memory, living on a machine of mine and not
+          on an outside service, reachable over MCP from every machine on the network and from the
+          Claude app on my phone as well.</strong> This article describes how I built it: an MCP
+          memory server on an old repurposed laptop, access through Tailscale, and a skill,
+          <code>/reflect</code>, that decides what goes into memory and what does not.
+        </p>
+
+        <p>
+          The code of the skill is public on GitHub: <a
+          href="https://github.com/tabuto/fact-reflect" target="_blank" rel="noopener
+          noreferrer">tabuto/fact-reflect</a>.
+        </p>
+
+        <h2>Three machines, three roles</h2>
+
+        <p>Each machine has a precise purpose, and all of them run Claude Code with the same agents.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Role</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ASUS PN61</strong> (mini PC)</td>
+              <td>Office workstation and host of the local model (Ollama)</td>
+              <td>Linux, wired to the home switch</td>
+            </tr>
+            <tr>
+              <td><strong>HP 650</strong> (repurposed 2012 laptop)</td>
+              <td>Server for the home services: MCP memory, files, media, internal web pages</td>
+              <td>Ubuntu 24.04, dual-core Pentium B980 without AVX, 7.6 GB of RAM, Docker</td>
+            </tr>
+            <tr>
+              <td><strong>MacBook Pro</strong></td>
+              <td>Development of personal projects</td>
+              <td>macOS, Homebrew</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Putting the memory on the HP 650 was a matter of convenience: it is always on, it draws
+          little power and it already hosts the other services. The price is modest hardware, and
+          that constrained quite a few later decisions.
+        </p>
+
+        <h2>MemServer: the memory on the HP 650</h2>
+
+        <p>
+          As a base I picked <a href="https://github.com/Beledarian/mcp-local-memory"
+          target="_blank" rel="noopener noreferrer">mcp-local-memory</a>, an open source MCP
+          server that stores everything in a single SQLite file. Inside that one file live the
+          memories as text, a full-text index (FTS5), the vectors for semantic search (sqlite-vec)
+          and a small knowledge graph of entities and relations. Search is hybrid: keywords and
+          semantic similarity together.
+        </p>
+
+        <p>
+          For a Pentium with no AVX and less than 8 GB of RAM this architecture is almost
+          mandatory: no separate database, no external vector service, one Docker container taking
+          about 150 MB of RAM and one file you copy to make a backup. At home I call it
+          <strong>MemServer</strong>.
+        </p>
+
+        <p>
+          The server exposes tools such as <code>remember_fact</code>,
+          <code>remember_facts</code>, <code>recall</code> and <code>reinforce_memory</code> to
+          the agents. A memory that no longer holds is not deleted: it is marked <em>outdated</em>
+          and disappears from searches, but stays in the history.
+        </p>
+
+        <h3>The changes I made</h3>
+
+        <p>
+          I worked on a local branch, <code>it-optimization</code>, because my memory is almost
+          entirely in Italian and because after a few weeks of use the database was starting to
+          get messy.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Change</th>
+              <th>Problem</th>
+              <th>Solution</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Multilingual embeddings</td>
+              <td>The default model is designed for English</td>
+              <td><code>paraphrase-multilingual-MiniLM-L12-v2</code> quantised (q8, 384 dimensions), plus Italian stopwords and date recognition</td>
+            </tr>
+            <tr>
+              <td>MEM-001 Tag normalisation</td>
+              <td>The same concept ended up under different tags, together with useless ones</td>
+              <td>Every tag is realigned to the spelling most used in the DB; stopwords, numbers, sentence fragments, tags longer than 3 words and blocklisted tags are dropped; at most 5 tags per memory</td>
+            </tr>
+            <tr>
+              <td>MEM-002 Deduplication</td>
+              <td>Different agents saved the same fact more than once</td>
+              <td>Identical text is not saved (only the tags are merged); above a similarity of 0.95 the save is blocked. To update a fact: mark the old one <em>outdated</em>, then force the save of the new one</td>
+            </tr>
+            <tr>
+              <td>MEM-003 Queued archivist</td>
+              <td>I wanted to add entity and relation extraction with an LLM; since everything runs locally I did not want remote processing, but real-time processing on a local model, on an underpowered machine, would have slowed the whole flow down</td>
+              <td><code>remember_fact</code> answers immediately and puts the memory in a queue; a worker calls the local model on the PN61 (Ollama, Qwen 3.5 4B quantised) in about a minute per memory. Bulk reprocessing runs only at night, between 1 and 6</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          The result is a division of labour between the machines: the HP 650 stores and searches,
+          the PN61 does the heavy lifting when nobody is using it.
+        </p>
+
+        <p>
+          To look inside the database without any risk I added <a href="https://datasette.io/"
+          target="_blank" rel="noopener noreferrer">Datasette</a> in read-only mode, reachable
+          from the VPN only. Before any bulk operation I take a copy of the SQLite file.
+        </p>
+
+        <h2>Reaching the memory from anywhere</h2>
+
+        <p>
+          The three machines and the phones are on a private <a href="https://tailscale.com/"
+          target="_blank" rel="noopener noreferrer">Tailscale</a> network, with MagicDNS and HTTPS
+          certificates. For SSH, Git and the internal pages that is enough: none of it is exposed
+          to the internet.
+        </p>
+
+        <p>
+          For the memory it was not enough. An MCP connector added on claude.ai is not called
+          directly by my phone or my laptop, but by Anthropic's servers. An address reachable only
+          from the VPN does not exist as far as they are concerned. I needed a public endpoint,
+          and without opening ports on the router.
+        </p>
+
+        <p>
+          The answer is <a href="https://tailscale.com/kb/1223/funnel" target="_blank"
+          rel="noopener noreferrer">Tailscale Funnel</a>: it publishes a single port of a node of
+          the private network on the internet, over HTTPS. On the HP 650 the Funnel exposes only
+          the MemServer on port 443, protected by a mandatory token. Everything else — files,
+          Datasette, SSH, Git repositories — stays reachable from the VPN or the LAN only.
+        </p>
+
+        <figure class="my-8">
+          <svg viewBox="0 0 680 362" class="w-full h-auto font-sans" role="img"
+               aria-labelledby="arch-title arch-desc">
+            <title id="arch-title">Architecture of access to the shared memory</title>
+            <desc id="arch-desc">
+              The clients — Claude Code on the three machines, the Claude app on the phone and
+              other MCP clients — call a single MCP connector configured in the Claude account.
+              The connector reaches the Tailscale Funnel running on the HP 650 over the internet,
+              on HTTPS port 443 and with a token, and the Funnel forwards to the MemServer only.
+              The other services on the HP 650 — files, Datasette, SSH and Git — stay reachable
+              from the private network only.
+            </desc>
+
+            <!-- Row 1: the clients -->
+            <g class="fill-gray-50 dark:fill-gray-900 stroke-gray-300 dark:stroke-gray-700">
+              <rect x="8"   y="8" width="204" height="58" rx="8" stroke-width="1.5"/>
+              <rect x="238" y="8" width="204" height="58" rx="8" stroke-width="1.5"/>
+              <rect x="468" y="8" width="204" height="58" rx="8" stroke-width="1.5"/>
+            </g>
+            <g class="fill-gray-900 dark:fill-gray-100" font-size="13" font-weight="600" text-anchor="middle">
+              <text x="110" y="30">Claude Code</text>
+              <text x="340" y="30">Claude app</text>
+              <text x="570" y="30">Other MCP clients</text>
+            </g>
+            <g class="fill-gray-500 dark:fill-gray-400" font-size="11" text-anchor="middle">
+              <text x="110" y="48">PN61 · HP 650 · MacBook</text>
+              <text x="340" y="48">phone, remote too</text>
+              <text x="570" y="48">same URL</text>
+            </g>
+
+            <!-- Arrows from the clients to the connector -->
+            <g class="stroke-gray-400 dark:stroke-gray-600" stroke-width="1.5" fill="none">
+              <path d="M110 66 L110 86 Q110 94 118 94 L332 94" />
+              <path d="M340 66 L340 94" />
+              <path d="M570 66 L570 86 Q570 94 562 94 L348 94" />
+            </g>
+            <polygon points="340,106 335,94 345,94" class="fill-gray-400 dark:fill-gray-600"/>
+
+            <!-- Row 2: the connector -->
+            <rect x="170" y="110" width="340" height="52" rx="8"
+                  class="fill-brand-50 dark:fill-brand-950 stroke-brand-400 dark:stroke-brand-600" stroke-width="1.5"/>
+            <text x="340" y="132" font-size="13" font-weight="600" text-anchor="middle"
+                  class="fill-brand-800 dark:fill-brand-300">MCP connector</text>
+            <text x="340" y="150" font-size="11" text-anchor="middle"
+                  class="fill-brand-700 dark:fill-brand-400">configured once in the Claude account</text>
+
+            <!-- Arrow to the Funnel, with label -->
+            <path d="M340 162 L340 206" class="stroke-gray-400 dark:stroke-gray-600" stroke-width="1.5" fill="none"/>
+            <polygon points="340,218 335,206 345,206" class="fill-gray-400 dark:fill-gray-600"/>
+            <text x="352" y="188" font-size="11" class="fill-gray-500 dark:fill-gray-400">
+              internet · HTTPS :443 · token
+            </text>
+
+            <!-- Row 3: the HP 650, private network -->
+            <rect x="8" y="222" width="664" height="132" rx="10"
+                  class="fill-transparent stroke-gray-300 dark:stroke-gray-700"
+                  stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="24" y="243" font-size="11" font-weight="600"
+                  class="fill-gray-500 dark:fill-gray-400">HP 650 · Tailscale private network</text>
+
+            <rect x="170" y="254" width="150" height="48" rx="8"
+                  class="fill-gray-50 dark:fill-gray-900 stroke-gray-300 dark:stroke-gray-700" stroke-width="1.5"/>
+            <text x="245" y="274" font-size="12" font-weight="600" text-anchor="middle"
+                  class="fill-gray-900 dark:fill-gray-100">Tailscale Funnel</text>
+            <text x="245" y="290" font-size="10.5" text-anchor="middle"
+                  class="fill-gray-500 dark:fill-gray-400">one port only</text>
+
+            <path d="M320 278 L352 278" class="stroke-gray-400 dark:stroke-gray-600" stroke-width="1.5" fill="none"/>
+            <polygon points="364,278 352,273 352,283" class="fill-gray-400 dark:fill-gray-600"/>
+
+            <rect x="364" y="254" width="150" height="48" rx="8"
+                  class="fill-brand-50 dark:fill-brand-950 stroke-brand-400 dark:stroke-brand-600" stroke-width="1.5"/>
+            <text x="439" y="274" font-size="12" font-weight="600" text-anchor="middle"
+                  class="fill-brand-800 dark:fill-brand-300">MemServer</text>
+            <text x="439" y="290" font-size="10.5" text-anchor="middle"
+                  class="fill-brand-700 dark:fill-brand-400">SQLite · FTS5 · vectors</text>
+
+            <text x="340" y="330" font-size="11" text-anchor="middle"
+                  class="fill-gray-500 dark:fill-gray-400">
+              files · Datasette · SSH · Git — outside the Funnel, VPN or LAN only
+            </text>
+          </svg>
+          <figcaption class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+            Every client goes through the same connector; the Funnel opens only the MemServer's
+            port to the internet, the rest stays inside the VPN.
+          </figcaption>
+        </figure>
+
+        <p>
+          The practical advantage is that I configure the connector <strong>once</strong>, in my
+          Claude account. From that moment the same memory is available:
+        </p>
+
+        <ul>
+          <li>in Claude Code on the PN61, the HP 650 and the MacBook, as <code>mcp-memory</code> tools;</li>
+          <li>in the Claude app on my phone, in chat or in the remote sessions I use to drive the agents;</li>
+          <li>in other MCP clients too, using the same URL.</li>
+        </ul>
+
+        <p>
+          One detail that cost me time: claude.ai only connects properly on port 443, not on the
+          other ports the Funnel supports.
+        </p>
+
+        <h2><code>/reflect</code>: deciding what to remember</h2>
+
+        <p>
+          Having a shared memory immediately creates a second problem: who decides what ends up in
+          it. If every agent saves whatever it finds useful, within a few weeks the memory fills
+          up with duplicates, with facts inferred and never confirmed, with details nobody will
+          need a month from now.
+        </p>
+
+        <p>
+          That is why I wrote <strong>fact-reflect</strong>, a plugin for Claude inspired by <a
+          href="https://github.com/BayramAnnakov/claude-reflect" target="_blank" rel="noopener
+          noreferrer">claude-reflect</a>. The idea is to put a queue between the conversation and
+          long-term memory: facts are proposed first, then I am the one who approves them. The
+          plugin contains the <code>/reflect</code> command, the <code>/fact-queue</code> command
+          to manage the queue, and a skill, <code>fact-capture</code>, holding the extraction
+          criteria.
+        </p>
+
+        <h3>How it works</h3>
+
+        <ol>
+          <li><strong>Extraction.</strong> <code>/reflect</code> re-reads the current conversation and pulls out the candidate facts: preferences, projects, decisions, people, conventions, corrections. It only takes what I said or confirmed myself; the agent's answers are context, not a source. With <code>--history 7</code> it also includes the Claude Code sessions of the last seven days.</li>
+          <li><strong>Check.</strong> Every candidate is searched in the MemServer with <code>recall</code>. Duplicates are dropped; a fact that contradicts a saved one is marked as an <em>update</em>, with a reference to the old one.</li>
+          <li><strong>Queue.</strong> The candidates join the ones still pending from earlier sessions.</li>
+          <li><strong>Review.</strong> I see a numbered table with the fact, its category, the proposed destination, a label (<em>new</em>, <em>dup</em>, <em>update</em>) and a confidence score, and I answer in a single line.</li>
+          <li><strong>Application.</strong> Only approved facts are written, with one <code>remember_facts</code> call per destination. For <em>updates</em> the old fact is marked <em>outdated</em>.</li>
+        </ol>
+
+        <p>The answer to the review has a compact syntax:</p>
+
+        <pre><code>all              apply everything to the proposed destination
+1,3              apply facts 1 and 3 only, the rest stay in the queue
+2&gt;copilot        send fact 2 to a different destination
+4="new text"     correct fact 4 and apply it
+-6               discard fact 6
+x7               delete fact 7 from the queue
+none             change nothing</code></pre>
+
+        <h3>The destinations</h3>
+
+        <p>
+          The MemServer is the default destination, but not the only one. Some of the things I
+          learn in a conversation are rules for the agents, and their place is in the project's
+          instruction files.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Destination</th>
+              <th>Where it writes</th>
+              <th>Used for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>memserver</code></td>
+              <td>MCP server, with <code>remember_facts</code></td>
+              <td>Preferences, projects, decisions, people, facts</td>
+            </tr>
+            <tr>
+              <td><code>claude-global</code></td>
+              <td><code>~/.claude/CLAUDE.md</code></td>
+              <td>Corrections to the agent's behaviour</td>
+            </tr>
+            <tr>
+              <td><code>claude-project</code></td>
+              <td>The repository's <code>./CLAUDE.md</code></td>
+              <td>Conventions of a project</td>
+            </tr>
+            <tr>
+              <td><code>agents</code></td>
+              <td><code>./AGENTS.md</code></td>
+              <td>Agents of other tools (Codex, Cursor, …)</td>
+            </tr>
+            <tr>
+              <td><code>copilot</code></td>
+              <td><code>.github/copilot-instructions.md</code></td>
+              <td>GitHub Copilot</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Inside those files the plugin only writes between a <code>&lt;!-- fact-reflect:start
+          --&gt;</code> and a <code>&lt;!-- fact-reflect:end --&gt;</code> marker: the rest of the
+          file is left alone. Routing by category and the destinations themselves are configured
+          in <code>~/.fact-reflect/config.json</code>.
+        </p>
+
+        <h3>Where the queue lives</h3>
+
+        <p>
+          With Claude Code the queue is a local JSONL file. From claude.ai or from the phone there
+          is no persistent shell, so the queue can live on the MemServer itself, as tasks. That
+          way I can queue a fact from my phone and approve it later from the MacBook.
+        </p>
+
+        <p>
+          Two choices are deliberate. There are no hooks: nothing is analysed in the background,
+          everything starts only when I run <code>/reflect</code>. And extraction discards
+          secrets, passwords, tokens, document numbers and sensitive personal data, unless I ask
+          explicitly.
+        </p>
+
+        <h3>Installation</h3>
+
+        <pre><code>claude plugin marketplace add tabuto/fact-reflect
+claude plugin install fact-reflect@tabuto-plugins</code></pre>
+
+        <p>
+          Requirements: Python 3.8 or later (standard library only) and, for the
+          <code>memserver</code> destination, an MCP memory server with tools equivalent to
+          <code>remember_facts</code> and <code>recall</code>.
+        </p>
+
+        <h2>How I worked on it: specs first, code after</h2>
+
+        <p>
+          Almost all of the code was written by agents. My job was to define what to build and to
+          verify the result, with the same spec-driven method I use at work.
+        </p>
+
+        <p>
+          Every change to the MemServer started as a task in a versioned backlog (MEM-001,
+          MEM-002, MEM-003), with a goal, a plan, acceptance criteria and a definition of done.
+          The agent implements from the spec; the task closes only after the tests and a check
+          against real data, with a backup of the database taken beforehand.
+        </p>
+
+        <h2>Limits and next steps</h2>
+
+        <p>The system works every day, but it has limits I am aware of.</p>
+
+        <p>
+          The HP 650 is a single point of failure: if it goes down, all the agents lose their
+          memory at once. Authentication is a static token, which has to be looked after
+          carefully; an OAuth flow would be sturdier. The archivist running on a
+          four-billion-parameter model is slow and sometimes imprecise at extracting relations,
+          which is exactly why it works from a queue and at night.
+        </p>
+
+        <p>
+          The main lesson is about control. A shared memory only becomes useful when somebody
+          curates its content, and that somebody has to be me: <code>/reflect</code> exists to
+          make that curation fast, not to remove it.
+        </p>
+
+        <p>
+          There are two next steps: adding the calendar to the agents' context, either as a
+          separate MCP or inside the MemServer, and publishing the changes to the server in a
+          public fork.
+        </p>
+
+      </section>
+
+      <!-- ─── FOOTER ARTICOLO ─── -->
+      <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <!-- ─── CONDIVIDI ───
+             LinkedIn e Facebook sono link normali con l'URL gia' codificato: nessuno SDK,
+             nessun iframe, nessun cookie di terze parti. Il JS serve solo a "Copia link".
+        -->
+        <div class="mb-8" data-share>
+          <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3" data-i18n="post.share.title">Share this article</h2>
+          <div class="flex flex-wrap items-center gap-2">
+
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffrancescodidio.com%2Fpost%2Fen%2Fmemoria-condivisa-agenti-mcp.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+              data-i18n-label="post.share.linkedin.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+              LinkedIn
+            </a>
+
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffrancescodidio.com%2Fpost%2Fen%2Fmemoria-condivisa-agenti-mcp.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on Facebook"
+              data-i18n-label="post.share.facebook.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+              Facebook
+            </a>
+
+            <button
+              type="button"
+              data-share-copy
+              data-share-url="https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html"
+              aria-label="Copy the article link to the clipboard"
+              data-i18n-label="post.share.copy.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg data-share-icon class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+              </svg>
+              <svg data-share-icon-done class="hidden w-4 h-4 text-brand-600 dark:text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              <span data-share-label data-i18n="post.share.copy">Copy link</span>
+            </button>
+
+            <!-- live region per l'esito della copia -->
+            <span data-share-status role="status" aria-live="polite" class="sr-only"></span>
+          </div>
+        </div>
+
+        <nav aria-label="Article navigation" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+          <!-- nessun articolo più recente: slot vuoto, tiene l'allineamento -->
+          <span class="hidden sm:block" aria-hidden="true"></span>
+          <a href="/articles.html" class="order-first sm:order-none font-semibold text-brand-700 dark:text-brand-400 hover:underline underline-offset-4" data-i18n="post.nav.all">All articles</a>
+          <a href="sito-personale-ai-spec-driven.html" class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            <span data-i18n="post.nav.older">Older article</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <p>&copy; <span id="year"></span> Francesco di Dio — <span data-i18n="articles.footer.credit">Built with love, AI, HTML5 + Tailwind CSS</span></p>
+        <nav aria-label="Footer links" class="flex flex-wrap justify-center items-center gap-4">
+          <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.home">Home</a>
+          <a href="/articles.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.articles">Articles</a>
+          <a href="/cv.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.cv">Resume</a>
+          <a href="/privacy-policy.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.privacy">Privacy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Anno dinamico -->
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <!-- Cookie Consent Banner -->
+  <!-- Condivisione articolo -->
+  <script src="../../assets/js/share.js"></script>
+
+  <script src="../../assets/js/cookie-consent.js"></script>
+</body>
+</html>

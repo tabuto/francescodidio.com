@@ -271,12 +271,19 @@ var I18N = {
 
     'articles.card.cta': 'Leggi',
 
-    /* Titoli e abstract degli articoli NON sono tradotti: i post sono in
-       italiano, quindi restano nell'HTML. Qui solo data e tempo di lettura,
-       una coppia di chiavi per ogni articolo pubblicato. */
+    /* Una card per articolo: titolo, abstract, data, tempo di lettura e il link,
+       che punta alla versione dell'articolo nella lingua corrente. */
+    'articles.post1.title':   'Come ho realizzato il mio sito personale in 4 ore con AI e approccio Spec-Driven',
+    'articles.post1.abstract': 'Prima le specifiche, poi 21 task generati da quelle specifiche, poi un agente AI a eseguirli uno per uno. Diario di bordo, con numeri e passi falsi.',
+    'articles.post1.href':    'post/sito-personale-ai-spec-driven.html',
     'articles.post1.date':    '28 novembre 2026',
     'articles.post1.reading': '6 min di lettura',
 
+    'articles.post2.title':   'Una memoria condivisa per i miei agenti: homelab, MemServer e /reflect',
+    'articles.post2.abstract': 'Tre macchine, un telefono e un\'unica memoria che vive in casa mia: un server MCP su un portatile del 2012, l\'accesso via Tailscale e una skill che decide cosa ricordare.',
+    'articles.post2.href':    'post/memoria-condivisa-agenti-mcp.html',
+    'articles.post2.date':    '28 novembre 2026',
+    'articles.post2.reading': '9 min di lettura',
     'articles.footer.credit':   'Realizzato con amore, IA, HTML5 + Tailwind CSS',
     'articles.footer.home':     'Home',
     'articles.footer.articles': 'Articoli',
@@ -285,8 +292,18 @@ var I18N = {
 
     'post.sito.date':    '28 novembre 2026',
     'post.sito.reading': '6 min di lettura',
+    'post.memoria.date':    '28 novembre 2026',
+    'post.memoria.reading': '9 min di lettura',
     'post.nav.all':      'Tutti gli articoli',
-    'post.nav.oldest':   'Questo \u00e8 l\'articolo pi\u00f9 recente.',
+    'post.nav.newer':    'Articolo pi\u00f9 recente',
+    'post.nav.older':    'Articolo precedente',
+    'post.share.title':          'Condividi questo articolo',
+    'post.share.linkedin.label': 'Condividi su LinkedIn',
+    'post.share.facebook.label': 'Condividi su Facebook',
+    'post.share.copy':           'Copia link',
+    'post.share.copy.label':     'Copia il link dell\'articolo negli appunti',
+    'post.share.copied':         'Link copiato',
+    'post.share.copyfail':       'Copia non riuscita',
 
     /* ─── Voci "Articoli" aggiunte alle pagine esistenti ─── */
     'footer.articles':           'Articoli',
@@ -566,16 +583,24 @@ var I18N = {
 
     'articles.page.label':    'Blog',
     'articles.page.h1':       'Articles',
-    'articles.page.subtitle': 'Field notes on GenAI, Spec-Driven development and delivery automation: how I actually apply them, numbers and missteps included. The articles themselves are written in Italian.',
+    'articles.page.subtitle': 'Field notes on GenAI, Spec-Driven development and delivery automation: how I actually apply them, numbers and missteps included.',
 
     'articles.card.cta': 'Read',
 
     /* Article titles and abstracts are NOT translated: the posts are in
        Italian, so they stay in the HTML. Only date and reading time here,
        one pair of keys per published article. */
+    'articles.post1.title':   'How I built my personal website in 4 hours with AI and a Spec-Driven approach',
+    'articles.post1.abstract': 'First the specs, then 21 tasks generated from those specs, then an AI agent running them one by one. A build log, with numbers and missteps.',
+    'articles.post1.href':    'post/en/sito-personale-ai-spec-driven.html',
     'articles.post1.date':    'November 28, 2026',
-    'articles.post1.reading': '6 min read',
+    'articles.post1.reading': '7 min read',
 
+    'articles.post2.title':   'A shared memory for my agents: homelab, MemServer and /reflect',
+    'articles.post2.abstract': 'Three machines, a phone and a single memory that lives in my house: an MCP server on a 2012 laptop, access over Tailscale and a skill that decides what to remember.',
+    'articles.post2.href':    'post/en/memoria-condivisa-agenti-mcp.html',
+    'articles.post2.date':    'November 28, 2026',
+    'articles.post2.reading': '9 min read',
     'articles.footer.credit':   'Built with love, AI, HTML5 + Tailwind CSS',
     'articles.footer.home':     'Home',
     'articles.footer.articles': 'Articles',
@@ -583,9 +608,19 @@ var I18N = {
     'articles.footer.privacy':  'Privacy',
 
     'post.sito.date':    'November 28, 2026',
-    'post.sito.reading': '6 min read',
+    'post.sito.reading': '7 min read',
+    'post.memoria.date':    'November 28, 2026',
+    'post.memoria.reading': '9 min read',
     'post.nav.all':      'All articles',
-    'post.nav.oldest':   'This is the most recent article.',
+    'post.nav.newer':    'Newer article',
+    'post.nav.older':    'Older article',
+    'post.share.title':          'Share this article',
+    'post.share.linkedin.label': 'Share on LinkedIn',
+    'post.share.facebook.label': 'Share on Facebook',
+    'post.share.copy':           'Copy link',
+    'post.share.copy.label':     'Copy the article link to the clipboard',
+    'post.share.copied':         'Link copied',
+    'post.share.copyfail':       'Copy failed',
 
     /* ─── "Articles" entries added to the existing pages ─── */
     'footer.articles':           'Articles',
@@ -609,6 +644,19 @@ var I18N = {
 
 function applyLang(lang) {
   if (!I18N[lang]) return;
+
+  // 0. Pagine che esistono in due versioni (gli articoli): la lingua non si cambia
+  //    traducendo il corpo, si cambia andando sull'altra pagina. `data-page-lang` dice
+  //    in che lingua e' scritta QUESTA pagina, `data-lang-alt` dove sta la gemella.
+  //    replace() e non assign(): col back si tornerebbe su una pagina che rimanda subito qui.
+  var pageLang = document.documentElement.getAttribute('data-page-lang');
+  var altHref  = document.documentElement.getAttribute('data-lang-alt');
+  if (pageLang && altHref && pageLang !== lang) {
+    localStorage.setItem('lang', lang);
+    window.location.replace(altHref);
+    return;
+  }
+
   var dict = I18N[lang];
 
   // 1. Aggiorna attributi radice
@@ -628,6 +676,14 @@ function applyLang(lang) {
     var key = el.getAttribute('data-i18n-html');
     if (dict[key] !== undefined) {
       el.innerHTML = dict[key];
+    }
+  });
+
+  // 3-bis. href che cambiano con la lingua (le card puntano all'articolo tradotto)
+  document.querySelectorAll('[data-i18n-href]').forEach(function (el) {
+    var key = el.getAttribute('data-i18n-href');
+    if (dict[key] !== undefined) {
+      el.setAttribute('href', dict[key]);
     }
   });
 

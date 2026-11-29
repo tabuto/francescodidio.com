@@ -14,10 +14,13 @@ index.html            # Homepage
 cv.html               # Curriculum Vitae
 privacy-policy.html   # Privacy policy
 articles.html         # Indice degli articoli
-post/                 # Una pagina HTML per articolo
+post/                 # Una pagina HTML per articolo, in italiano
+post/en/              # Le stesse pagine in inglese
+assets/post/it/       # Sorgenti Markdown degli articoli: la fonte di verità (NON pubblicati)
+assets/post/en/       # Traduzioni dei sorgenti (NON pubblicate)
 assets/css/input.css  # Sorgente Tailwind (NON pubblicato)
 assets/css/main.css   # CSS generato e minificato (pubblicato)
-assets/js/            # theme.js, i18n.js, cookie-consent.js
+assets/js/            # theme.js, i18n.js, cookie-consent.js, share.js
 assets/img/           # Immagini
 backlog/              # Schede di lavoro (NON pubblicate)
 bak/                  # Backup di lavoro (NON pubblicati)
@@ -31,9 +34,9 @@ npm run dev     # watcher Tailwind
 npm run build   # genera assets/css/main.css minificato
 ```
 
-`content` in `tailwind.config.js` è `['./*.html', './post/*.html']`: la seconda voce serve,
+`content` in `tailwind.config.js` è `['./*.html', './post/**/*.html']`: la seconda voce serve,
 altrimenti le classi usate solo dalle pagine in `post/` non finiscono nel CSS compilato e gli
-articoli escono senza stile.
+articoli escono senza stile. Il `**` copre anche le pagine tradotte in `post/en/`.
 
 `assets/css/main.css` è committato nel repo **ma il deploy non si fida di quella copia**: il
 workflow rigenera il CSS in CI prima di caricarlo (vedi sotto). Resta comunque buona pratica
@@ -43,17 +46,118 @@ lanciare `npm run build` prima di committare, così la copia in repo non diverge
 
 ## Sezione articoli
 
-`articles.html` è l'indice, `post/<slug>.html` sono gli articoli. Non c'è nessun generatore
-statico e nessun database: l'indice è mantenuto a mano.
+`articles.html` è l'indice. Gli articoli sono `post/<slug>.html` in italiano e
+`post/en/<slug>.html` in inglese. Non c'è nessun generatore statico e nessun database: le
+pagine sono scritte a mano a partire dal sorgente Markdown, e l'indice è mantenuto a mano.
 
-**Per aggiungere un articolo** servono quattro passi, tutti obbligatori:
+### La fonte di verità è il Markdown, non l'HTML
 
-1. creare `post/<slug>.html` partendo da un articolo esistente come template;
-2. aggiungere la `<article>` della card in cima alla griglia di `articles.html` (ordine
-   cronologico inverso) e la voce in `blogPost[]` del JSON-LD `Blog` della stessa pagina;
-3. aggiungere le due chiavi i18n di data e tempo di lettura in `assets/js/i18n.js`, per `it` e
-   per `en` (vedi sotto);
-4. aggiungere l'URL in `sitemap.xml` e in `llms.txt`.
+```
+assets/post/it/<slug>.md   # originale: è qui che si scrive e si corregge il testo
+assets/post/en/<slug>.md   # traduzione dell'originale
+post/<slug>.html           # pagina generata dal sorgente italiano
+post/en/<slug>.html        # pagina generata dal sorgente inglese
+```
+
+Le pagine HTML sono **derivate**. Una correzione al testo si fa nel `.md` e poi si rigenera la
+pagina: mai il contrario, altrimenti sorgente e pagina divergono e il sorgente non serve più a
+niente. I `.md` non vengono pubblicati sul sito (vedi *Esclusioni dal deploy*).
+
+### Procedura per un nuovo articolo
+
+L'ordine conta: **prima il testo, poi l'approvazione, poi l'HTML**. Generare le pagine da un
+testo non approvato significa rifarle.
+
+1. **Scrivere il sorgente italiano** in `assets/post/it/<slug>.md`, con `status: bozza`.
+   Lo slug è il nome del file HTML senza estensione, in minuscolo e con i trattini.
+2. **Far approvare il testo italiano.** Si modifica il `.md` finché l'autore non lo approva.
+   Fino a quel momento **non si tocca nessun file HTML**: niente pagina, niente card
+   nell'indice, niente sitemap.
+3. **Tradurre** l'articolo in `assets/post/en/<slug>.md`, con lo stesso slug e lo stesso front
+   matter tradotto (`lang: en`). La traduzione è integrale: titolo, abstract, corpo, tabelle,
+   didascalie e testi dentro l'eventuale SVG. Restano in lingua originale i nomi propri, i
+   comandi, i nomi di file e il contenuto dei blocchi di codice. Far approvare anche questa.
+4. **Generare le due pagine HTML**, `post/<slug>.html` e `post/en/<slug>.html`, partendo da un
+   articolo esistente come template e seguendo le due tabelle di corrispondenza qui sotto. La
+   pagina inglese sta in una sottocartella, quindi i percorsi relativi agli asset hanno un
+   livello in più (`../../assets/...`) e i link alle altre pagine del sito sono assoluti. Le
+   due pagine si dichiarano a vicenda con i `link rel="alternate"` descritti in *Lingua*.
+5. **Collegare l'articolo al resto del sito**, tutti e quattro i passi:
+   - la `<article>` della card in cima alla griglia di `articles.html` (ordine cronologico
+     inverso) e la voce corrispondente in `blogPost[]` del JSON-LD `Blog` della stessa pagina;
+   - le chiavi i18n in `assets/js/i18n.js`, per `it` e per `en`: `articles.postN.title`,
+     `articles.postN.abstract`, `articles.postN.href`, `articles.postN.date` e
+     `articles.postN.reading` per la card, `post.<nome>.date` e `post.<nome>.reading` per le
+     due pagine. Il tempo di lettura puo' differire fra le lingue: ogni dizionario ha il suo;
+   - i due URL in `sitemap.xml` e in `llms.txt`;
+   - la navigazione fra articoli nel footer dei post: il nuovo articolo diventa il più recente,
+     quindi va aggiornato anche il footer dell'articolo che lo precede (tre slot: più recente a
+     sinistra, indice al centro, precedente a destra; lo slot assente è uno
+     `<span class="hidden sm:block" aria-hidden="true"></span>` che tiene l'allineamento).
+6. **`npm run build`**, perché le classi nuove usate solo dagli articoli entrino in
+   `assets/css/main.css`, e verifica della pagina in light e dark mode.
+7. Portare il front matter dei due `.md` a `status: pubblicato`.
+
+### Front matter: dove finisce ogni campo
+
+| Campo | Dove finisce nella pagina |
+|---|---|
+| `slug` | nome dei file `.md` e `.html` e ultimo segmento di tutti gli URL |
+| `lang` | `it` o `en`: lingua di *questo* sorgente |
+| `status` | `bozza` → `approvato` → `pubblicato`; solo stato di lavoro, non finisce in pagina |
+| `date` | `<time datetime>`, `article:published_time`, `datePublished` e `dateModified` |
+| `title` | `<h1>`, `og:title`, `headline` del JSON-LD, `<h2>` della card, riga di `llms.txt`. Ammette markdown inline: `` `x` `` diventa `<code>x</code>`, e nei meta va la versione senza markup |
+| `title_seo` | `<title>` e `twitter:title`, **massimo 60 caratteri**, e ultima voce del breadcrumb (visibile e JSON-LD) |
+| `description` | `meta description`, **massimo 160 caratteri** |
+| `social_description` | `og:description` e `twitter:description`; se manca si usa `description` |
+| `card_abstract` | abstract della card in `articles.html` e descrizione in `llms.txt`, max 200 caratteri |
+| `abstract` | paragrafo introduttivo dentro `<header>`, sotto la riga di meta |
+| `category` | primo badge (quello colorato), `article:section`, `articleSection` |
+| `tags` | badge successivi nella pagina e un `article:tag` per ognuno |
+| `card_tags` | i soli tag mostrati nella card, oltre alla categoria: due, altrimenti la card va a capo |
+| `keywords` | `keywords` del JSON-LD |
+| `reading_time` | minuti: testo «N min di lettura» (via i18n) e `timeRequired: "PT<N>M"`. È `word_count` diviso 200, arrotondato per eccesso, e può differire fra italiano e inglese |
+| `word_count` | `wordCount` del JSON-LD: parole del testo visibile del corpo nella pagina generata — tabelle, elenchi e blocchi di codice contano, le etichette dentro un SVG no |
+| `og_image` | `og:image`, `twitter:image` e `image` del JSON-LD |
+
+`reading_time` e `word_count` vanno **ricontati a ogni modifica del testo**, in tutte e due le
+lingue: sono gli unici campi che si sfasano senza farsi notare.
+
+### Markdown: come diventa HTML
+
+| Markdown | HTML nella pagina |
+|---|---|
+| paragrafo | `<p>` |
+| `##`, `###` | `<h2>`, `<h3>` |
+| `- `, `1. ` | `<ul>`, `<ol>` con `<li>` |
+| `**x**`, `*x*`, `` `x` `` | `<strong>`, `<em>`, `<code>` |
+| `[testo](url)` | `<a href>`; se l'URL è esterno, con `target="_blank" rel="noopener noreferrer"` |
+| `> ` | `<blockquote>` |
+| ```` ``` ```` | `<pre><code>`; l'eventuale linguaggio dopo i backtick **non** diventa una classe, non c'è evidenziazione della sintassi |
+| tabella GFM | `<table>` con `<thead>` e `<tbody>` |
+| `---` | `<hr>` |
+| blocco ```` ```html ```` | copiato **verbatim** nella pagina: è la via per le figure SVG inline, che servono inline perché il dark mode passa dalle classi Tailwind `fill-*` e `stroke-*` |
+
+Niente `<div>` di impaginazione nel corpo: la gerarchia dei tag è quella del Markdown, e tutto
+lo stile arriva da `.article-body`.
+
+### Pulsanti di condivisione
+
+Nel footer di ogni articolo, sopra la navigazione: LinkedIn, Facebook e «Copia link».
+
+LinkedIn e Facebook sono **link normali** (`share-offsite` e `sharer.php`) con l'URL
+dell'articolo già codificato nell'HTML: funzionano senza JavaScript, non caricano SDK né
+iframe e non scrivono cookie di terze parti. Non c'è quindi niente da aggiungere al cookie
+banner o alla privacy policy.
+
+`assets/js/share.js` serve **solo** al pulsante «Copia link»: usa `navigator.clipboard` dove
+il contesto è sicuro e ripiega su una textarea nascosta altrove, poi scrive l'esito in una
+live region `role="status"` già presente nel DOM — annunciata dagli screen reader solo perché
+la region esiste prima della modifica — e ripristina l'etichetta dopo 2,5 secondi. Le etichette
+sono tradotte dalle chiavi `post.share.*`.
+
+Generando una pagina nuova va aggiornato l'URL in tre punti: i due `href` dei social e
+`data-share-url` sul pulsante. Per la pagina inglese l'URL è quello della pagina inglese.
 
 ### Tipografia del corpo (`.article-body`)
 
@@ -66,18 +170,48 @@ Il corpo degli articoli usa invece `.article-body`, definita a mano con `@apply`
 `blockquote`, tabelle e `hr`, in light e dark mode. Resta dentro il build Tailwind e non
 aggiunge dipendenze.
 
-### Traduzione: cosa è tradotto e cosa no
+### Lingua: come si passa da una versione all'altra
 
-La *cornice* delle pagine articoli è bilingue (navbar, breadcrumb, footer, titolo e
-sottotitolo dell'indice, CTA delle card, date, tempi di lettura). **Il contenuto degli
-articoli no**: titoli, abstract e corpo sono in italiano e restano nell'HTML senza attributi
-`data-i18n`, così il dizionario non promette una traduzione che non esiste.
+La *cornice* delle pagine è tradotta dal dizionario i18n (navbar, breadcrumb, footer, titolo e
+sottotitolo dell'indice, CTA delle card, date, tempi di lettura, pulsanti di condivisione).
+**Il corpo degli articoli no**: un articolo non si traduce con il dizionario, si traduce
+generando la sua pagina inglese da `assets/post/en/<slug>.md`. Nell'HTML, il testo che viene da
+un `.md` sta quindi **senza** attributi `data-i18n`.
 
-Per ogni articolo pubblicato servono comunque due chiavi per lingua — `articles.postN.date` e
-`articles.postN.reading` per la card, `post.<nome>.date` e `post.<nome>.reading` per la pagina.
-Le pagine in `post/` non definiscono `meta.title.*` / `meta.description.*`: `data-i18n-page` vale
-`post` e, non trovando la chiave, `applyLang()` lascia intatti `<title>` e description. È voluto,
-perché i meta di un articolo sono specifici di quell'articolo e non di tutta la cartella.
+Di conseguenza il pulsante di lingua, sugli articoli, non traduce: **cambia pagina**. Il
+meccanismo sta in `applyLang()` e si regge su due attributi di `<html>`:
+
+| Attributo | Valore |
+|---|---|
+| `data-page-lang` | la lingua in cui è scritta *questa* pagina (`it` o `en`) |
+| `data-lang-alt` | percorso **relativo** della pagina gemella: `en/<slug>.html` sulla pagina italiana, `../<slug>.html` su quella inglese |
+
+Se la lingua richiesta è diversa da `data-page-lang`, `applyLang()` salva la preferenza e fa
+`location.replace()` sulla gemella. È `replace()` e non `assign()`: col tasto *indietro* si
+tornerebbe su una pagina che rimanda immediatamente avanti, e il lettore resterebbe
+intrappolato. Lo stesso salto avviene anche al caricamento, quindi chi ha scelto l'inglese e
+arriva sull'URL italiano da un motore di ricerca finisce sulla versione giusta.
+
+Le pagine senza `data-page-lang` — homepage, CV, privacy, indice degli articoli — non sono
+toccate: continuano a tradursi sul posto.
+
+Sull'indice i link delle card devono però seguire la lingua, e per questo `applyLang()`
+gestisce anche **`data-i18n-href`**: l'attributo nomina una chiave del dizionario e il valore
+finisce in `href`. Le chiavi `articles.postN.href` valgono `post/<slug>.html` in italiano e
+`post/en/<slug>.html` in inglese.
+
+Le pagine in `post/` non definiscono `meta.title.*` / `meta.description.*`: `data-i18n-page`
+vale `post` e, non trovando la chiave, `applyLang()` lascia intatti `<title>` e description. È
+voluto, perché i meta di un articolo sono specifici di quell'articolo e non di tutta la cartella.
+
+### Dichiarazioni per i motori di ricerca
+
+Ogni pagina dichiara la lingua in `<html lang>` e `og:locale`, più `og:locale:alternate` per
+l'altra. Il `canonical` punta a se stessa, mai alla gemella. I `link rel="alternate"` sono
+reciproci e uguali sulle due pagine: `hreflang="it"`, `hreflang="en"` e `hreflang="x-default"`
+sulla versione italiana. Nel JSON-LD la pagina italiana ha `workTranslation` e quella inglese
+`translationOfWork`. In `sitemap.xml` ogni articolo compare con due `<url>`, ognuna con i tre
+`<xhtml:link rel="alternate">`; entrambi gli URL vanno anche in `llms.txt`.
 
 ---
 
@@ -154,6 +288,7 @@ Non vengono pubblicati:
 | `**/.gitkeep` | placeholder |
 | `package.json`, `package-lock.json`, `tailwind.config.js` | toolchain |
 | `assets/css/input.css` | sorgente Tailwind: il pubblicato è `main.css` |
+| `assets/post/**` | sorgenti Markdown degli articoli: la fonte di verità del testo, non materiale da pubblicare. Del contenuto si pubblicano le pagine in `post/` |
 | `assets/content.md`, `assets/project-summary.md`, `assets/privacy-policy.md`, `assets/privacy-policy-summary.md`, `assets/Screenshot_v_2_0_b2.png` | sorgenti e materiale di lavoro dentro `assets/`: del testo della privacy si pubblica solo `privacy-policy.html` |
 | `CLAUDE.md`, `AGENT.md`, `SPECS.md`, `README.md`, `prompt.md` | documentazione di sviluppo |
 
