@@ -101,6 +101,7 @@ jobs:
             package-lock.json
             tailwind.config.js
             assets/css/input.css
+            assets/post/**
             assets/content.md
             assets/project-summary.md
             assets/privacy-policy.md
