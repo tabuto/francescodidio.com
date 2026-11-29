@@ -37,8 +37,12 @@
 
 ### Articoli
 
+Ogni articolo esiste in due versioni, italiano e inglese, con lo stesso contenuto.
+
 - [Una memoria condivisa per i miei agenti: homelab, MemServer e /reflect](https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html) — 28 novembre 2026. Come ha costruito una memoria unica per i suoi agenti AI: server MCP open source (mcp-local-memory) su un portatile HP 650 del 2012 con Ubuntu e Docker, SQLite con FTS5 e sqlite-vec, accesso da ogni macchina e dal telefono via Tailscale Funnel, e il plugin fact-reflect con il comando /reflect per decidere cosa entra in memoria.
+- [A shared memory for my agents: homelab, MemServer and /reflect](https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html) — English version of the article above: an MCP memory server (mcp-local-memory) running on a 2012 HP 650 laptop with Ubuntu and Docker, SQLite with FTS5 and sqlite-vec, reachable from every machine and from the phone through Tailscale Funnel, and the fact-reflect plugin with its /reflect command to decide what enters memory.
 - [Come ho realizzato il mio sito personale in 4 ore con AI e approccio Spec-Driven](https://francescodidio.com/post/sito-personale-ai-spec-driven.html) — 28 novembre 2026. Diario di bordo della costruzione di questo sito con approccio spec-driven assistito da AI: specifiche prima del codice, 21 task generati dalle specs, un commit atomico per task. Numeri, stime di costo in token e passi falsi inclusi.
+- [How I built my personal website in 4 hours with AI and a Spec-Driven approach](https://francescodidio.com/post/en/sito-personale-ai-spec-driven.html) — English version of the article above: build log of this site with a spec-driven, AI-assisted approach: specs before code, 21 tasks generated from the specs, one atomic commit per task. Numbers, token cost estimates and missteps included.
 
 ### Profili esterni
 

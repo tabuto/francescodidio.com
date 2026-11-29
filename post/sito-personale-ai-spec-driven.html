@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" class="">
+<html lang="it" class="" data-page-lang="it" data-lang-alt="en/sito-personale-ai-spec-driven.html">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html">
   <link rel="alternate" hreflang="it" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html" />
+  <link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/sito-personale-ai-spec-driven.html" />
   <link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <!-- Open Graph -->
@@ -19,6 +20,7 @@
   <meta property="og:url" content="https://francescodidio.com/post/sito-personale-ai-spec-driven.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="article:published_time" content="2026-11-28">
   <meta property="article:author" content="Francesco di Dio">
   <meta property="article:section" content="AI">
@@ -71,7 +73,7 @@
     "inLanguage": "it-IT",
     "articleSection": "AI",
     "keywords": "Spec-Driven, Copilot, Claude, Tailwind CSS, GenAI",
-    "wordCount": 1194,
+    "wordCount": 1162,
     "timeRequired": "PT6M",
     "image": "https://francescodidio.com/assets/img/og-image.png",
     "author": {
@@ -93,6 +95,10 @@
       "@type": "Blog",
       "name": "Articoli — Francesco di Dio",
       "url": "https://francescodidio.com/articles.html"
+    },
+    "workTranslation": {
+      "@type": "Article",
+      "url": "https://francescodidio.com/post/en/sito-personale-ai-spec-driven.html"
     }
   }
   </script>
@@ -458,6 +464,60 @@ security_storage:      granted</code></pre>
 
       <!-- ─── FOOTER ARTICOLO ─── -->
       <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <!-- ─── CONDIVIDI ───
+             LinkedIn e Facebook sono link normali con l'URL gia' codificato: nessuno SDK,
+             nessun iframe, nessun cookie di terze parti. Il JS serve solo a "Copia link".
+        -->
+        <div class="mb-8" data-share>
+          <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3" data-i18n="post.share.title">Condividi questo articolo</h2>
+          <div class="flex flex-wrap items-center gap-2">
+
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffrancescodidio.com%2Fpost%2Fsito-personale-ai-spec-driven.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Condividi su LinkedIn"
+              data-i18n-label="post.share.linkedin.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+              LinkedIn
+            </a>
+
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffrancescodidio.com%2Fpost%2Fsito-personale-ai-spec-driven.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Condividi su Facebook"
+              data-i18n-label="post.share.facebook.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+              Facebook
+            </a>
+
+            <button
+              type="button"
+              data-share-copy
+              data-share-url="https://francescodidio.com/post/sito-personale-ai-spec-driven.html"
+              aria-label="Copia il link dell'articolo negli appunti"
+              data-i18n-label="post.share.copy.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg data-share-icon class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+              </svg>
+              <svg data-share-icon-done class="hidden w-4 h-4 text-brand-600 dark:text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              <span data-share-label data-i18n="post.share.copy">Copia link</span>
+            </button>
+
+            <!-- live region per l'esito della copia -->
+            <span data-share-status role="status" aria-live="polite" class="sr-only"></span>
+          </div>
+        </div>
+
         <nav aria-label="Navigazione fra gli articoli" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
           <a href="memoria-condivisa-agenti-mcp.html" class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
             <span aria-hidden="true">←</span>
@@ -493,6 +553,9 @@ security_storage:      granted</code></pre>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
   <!-- Cookie Consent Banner -->
+  <!-- Condivisione articolo -->
+  <script src="../assets/js/share.js"></script>
+
   <script src="../assets/js/cookie-consent.js"></script>
 </body>
 </html>

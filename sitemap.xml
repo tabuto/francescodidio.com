@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://francescodidio.com/</loc>
     <lastmod>2026-03-14</lastmod>
@@ -20,12 +21,36 @@
   </url>
   <url>
     <loc>https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/memoria-condivisa-agenti-mcp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://francescodidio.com/post/sito-personale-ai-spec-driven.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/sito-personale-ai-spec-driven.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html"/>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://francescodidio.com/post/en/sito-personale-ai-spec-driven.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/sito-personale-ai-spec-driven.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/sito-personale-ai-spec-driven.html"/>
     <lastmod>2026-11-28</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
