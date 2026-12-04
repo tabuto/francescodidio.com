@@ -11,8 +11,8 @@ title_seo: "A shared memory for my AI agents"
 description: "An MCP memory server on a 2012 laptop, reachable from every machine through Tailscale Funnel, and a skill that decides what gets remembered."
 card_abstract: "Three machines, a phone and a single memory that lives in my house: an MCP server on a 2012 laptop, access over Tailscale and a skill that decides what to remember."
 keywords: "MCP, Model Context Protocol, homelab, Tailscale, SQLite, Claude Code, Spec-Driven"
-reading_time: 9
-word_count: 1788
+reading_time: 10
+word_count: 1936
 og_image: assets/img/og-image.png
 abstract: |
   Three machines, a phone and a single memory that lives in my house rather than on an
@@ -228,7 +228,9 @@ Requirements: Python 3.8 or later (standard library only) and, for the `memserve
 
 Almost all of the code was written by agents. My job was to define what to build and to verify the result, with the same spec-driven method I use at work.
 
-Every change to the MemServer started as a task in a versioned backlog (MEM-001, MEM-002, MEM-003), with a goal, a plan, acceptance criteria and a definition of done. The agent implements from the spec; the task closes only after the tests and a check against real data, with a backup of the database taken beforehand.
+The bigger pieces of work on the MemServer started as tasks with an identifier — MEM-001 tag normalisation, MEM-002 deduplication, MEM-003 asynchronous archivist — with a goal, a plan, acceptance criteria and a definition of done written before the code. The specs stayed in my local backlog, and all that is left in the repository are the references in the commit messages. The agent implements from the spec; the task closes only after the tests and a check against real data, with a backup of the database taken beforehand.
+
+I used the same method to give something back to the original project, and there the trail is public: two changes that came out of running the server on a memory written in Italian were accepted upstream — exact matching of entity names, with a rename that no longer breaks the foreign key constraints ([PR #11](https://github.com/Beledarian/mcp-local-memory/pull/11)), and a configurable embedding model, with mismatch detection and re-embedding of an existing database ([PR #13](https://github.com/Beledarian/mcp-local-memory/pull/13)): it is the latter that makes semantic search decent in a language other than English. The rest lives in the fork, [tabuto/mcp-local-memory](https://github.com/tabuto/mcp-local-memory).
 
 ## Limits and next steps
 
@@ -238,4 +240,4 @@ The HP 650 is a single point of failure: if it goes down, all the agents lose th
 
 The main lesson is about control. A shared memory only becomes useful when somebody curates its content, and that somebody has to be me: `/reflect` exists to make that curation fast, not to remove it.
 
-There are two next steps: adding the calendar to the agents' context, either as a separate MCP or inside the MemServer, and publishing the changes to the server in a public fork.
+There are two next steps: adding the calendar to the agents' context, either as a separate MCP or inside the MemServer, and taking the Italian-specific tuning upstream as well — stop words, the entity filter and date parsing in queries — the only part that for now lives only in my fork.

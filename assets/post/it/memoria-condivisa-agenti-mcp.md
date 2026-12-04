@@ -11,8 +11,8 @@ title_seo: "Una memoria condivisa per i miei agenti"
 description: "Un server MCP di memoria su un portatile del 2012, raggiungibile da ogni macchina via Tailscale Funnel, e una skill che decide cosa ricordare."
 card_abstract: "Tre macchine, un telefono e un'unica memoria che vive in casa mia: un server MCP su un portatile del 2012, l'accesso via Tailscale e una skill che decide cosa ricordare."
 keywords: "MCP, Model Context Protocol, homelab, Tailscale, SQLite, Claude Code, Spec-Driven"
-reading_time: 9
-word_count: 1695
+reading_time: 10
+word_count: 1844
 og_image: assets/img/og-image.png
 abstract: |
   Tre macchine, un telefono e un'unica memoria che vive in casa mia e non su un servizio
@@ -227,7 +227,9 @@ Requisiti: Python 3.8 o successivo (solo libreria standard) e, per la destinazio
 
 Quasi tutto il codice l'hanno scritto gli agenti. Il mio lavoro è stato definire cosa costruire e verificare il risultato, con lo stesso metodo spec-driven che uso in ufficio.
 
-Ogni modifica al MemServer è nata come task in un backlog versionato (MEM-001, MEM-002, MEM-003), con obiettivo, piano, criteri di accettazione e definition of done. L'agente implementa a partire dalla specifica; il task si chiude solo dopo i test e una verifica su dati reali, con un backup del database fatto prima.
+I lavori più grossi sul MemServer sono nati come task con un identificativo — MEM-001 normalizzazione dei tag, MEM-002 deduplica, MEM-003 archivista asincrono — con obiettivo, piano, criteri di accettazione e definition of done scritti prima del codice. Le specifiche sono rimaste nel mio backlog locale, e nel repository ne restano solo i riferimenti nei messaggi di commit. L'agente implementa a partire dalla specifica; il task si chiude solo dopo i test e una verifica su dati reali, con un backup del database fatto prima.
+
+Lo stesso metodo l'ho usato per restituire qualcosa al progetto originale, e in quel caso la traccia è pubblica: due modifiche nate lavorando su una memoria scritta in italiano sono state accettate upstream — il match esatto dei nomi delle entità, con la rinomina che non rompe più i vincoli di chiave esterna ([PR #11](https://github.com/Beledarian/mcp-local-memory/pull/11)), e il modello di embedding configurabile, con rilevamento del modello sbagliato e re-embedding del database esistente ([PR #13](https://github.com/Beledarian/mcp-local-memory/pull/13)): è quest'ultimo a rendere decente la ricerca semantica in una lingua diversa dall'inglese. Il resto vive nel fork, [tabuto/mcp-local-memory](https://github.com/tabuto/mcp-local-memory).
 
 ## Limiti e prossimi passi
 
@@ -237,4 +239,4 @@ L'HP 650 è un punto singolo di guasto: se si spegne, tutti gli agenti perdono l
 
 La lezione principale riguarda il controllo. La memoria condivisa diventa utile solo quando qualcuno ne cura il contenuto, e quel qualcuno devo essere io: `/reflect` serve a rendere questa cura veloce, non a eliminarla.
 
-I prossimi passi sono due: aggiungere il calendario al contesto degli agenti, come MCP separato o dentro il MemServer, e pubblicare le modifiche al server in un fork pubblico.
+I prossimi passi sono due: aggiungere il calendario al contesto degli agenti, come MCP separato o dentro il MemServer, e portare upstream anche la messa a punto specifica per l'italiano — stop word, filtro sulle entità e parsing delle date nelle query — l'unica parte che per ora vive solo nel mio fork.
