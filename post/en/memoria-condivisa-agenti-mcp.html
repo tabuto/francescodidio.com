@@ -73,8 +73,8 @@
     "inLanguage": "en",
     "articleSection": "AI",
     "keywords": "MCP, Model Context Protocol, homelab, Tailscale, SQLite, Claude Code, Spec-Driven",
-    "wordCount": 1788,
-    "timeRequired": "PT9M",
+    "wordCount": 1936,
+    "timeRequired": "PT10M",
     "image": "https://francescodidio.com/assets/img/og-image.png",
     "author": {
       "@type": "Person",
@@ -246,7 +246,7 @@
         <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">
           <time datetime="2026-11-28" data-i18n="post.memoria.date">November 28, 2026</time>
           <span aria-hidden="true"> · </span>
-          <span data-i18n="post.memoria.reading">9 min read</span>
+          <span data-i18n="post.memoria.reading">10 min read</span>
         </p>
 
         <!-- Abstract -->
@@ -647,10 +647,26 @@ claude plugin install fact-reflect@tabuto-plugins</code></pre>
         </p>
 
         <p>
-          Every change to the MemServer started as a task in a versioned backlog (MEM-001,
-          MEM-002, MEM-003), with a goal, a plan, acceptance criteria and a definition of done.
-          The agent implements from the spec; the task closes only after the tests and a check
-          against real data, with a backup of the database taken beforehand.
+          The bigger pieces of work on the MemServer started as tasks with an identifier — MEM-001
+          tag normalisation, MEM-002 deduplication, MEM-003 asynchronous archivist — with a goal,
+          a plan, acceptance criteria and a definition of done written before the code. The specs
+          stayed in my local backlog, and all that is left in the repository are the references in
+          the commit messages. The agent implements from the spec; the task closes only after the
+          tests and a check against real data, with a backup of the database taken beforehand.
+        </p>
+
+        <p>
+          I used the same method to give something back to the original project, and there the
+          trail is public: two changes that came out of running the server on a memory written in
+          Italian were accepted upstream — exact matching of entity names, with a rename that no
+          longer breaks the foreign key constraints
+          (<a href="https://github.com/Beledarian/mcp-local-memory/pull/11" target="_blank" rel="noopener noreferrer">PR #11</a>), and a
+          configurable embedding model, with mismatch detection and re-embedding of an existing
+          database
+          (<a href="https://github.com/Beledarian/mcp-local-memory/pull/13" target="_blank" rel="noopener noreferrer">PR #13</a>): it is
+          the latter that makes semantic search decent in a language other than English. The rest
+          lives in the fork,
+          <a href="https://github.com/tabuto/mcp-local-memory" target="_blank" rel="noopener noreferrer">tabuto/mcp-local-memory</a>.
         </p>
 
         <h2>Limits and next steps</h2>
@@ -673,8 +689,9 @@ claude plugin install fact-reflect@tabuto-plugins</code></pre>
 
         <p>
           There are two next steps: adding the calendar to the agents' context, either as a
-          separate MCP or inside the MemServer, and publishing the changes to the server in a
-          public fork.
+          separate MCP or inside the MemServer, and taking the Italian-specific tuning upstream as
+          well — stop words, the entity filter and date parsing in queries — the only part that
+          for now lives only in my fork.
         </p>
 
       </section>
