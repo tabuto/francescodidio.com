@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="" data-page-lang="en" data-lang-alt="../simple-calibre-mcp-mappa-letture.html">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My reading map and Calibre with simple-calibre-mcp</title>
+  <!-- SEO meta -->
+  <meta name="description" content="A Claude project for my reading map, memory on MemServer, and simple-calibre-mcp, an MCP server that brings Calibre metadata into reading suggestions.">
+  <meta name="author" content="Francesco di Dio">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html">
+  <link rel="alternate" hreflang="it" href="https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html" />
+  <link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html" />
+  <link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <!-- Open Graph -->
+  <meta property="og:title" content="A reading map that knows what&#x27;s on my shelves: simple-calibre-mcp">
+  <meta property="og:description" content="A Claude project for my reading map, memory on MemServer, and simple-calibre-mcp, an MCP server that brings Calibre metadata into reading suggestions.">
+  <meta property="og:image" content="https://francescodidio.com/assets/img/og-image.png">
+  <meta property="og:url" content="https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:author" content="Francesco di Dio">
+  <meta property="article:section" content="AI">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Calibre">
+  <meta property="article:tag" content="Homelab">
+  <meta property="article:tag" content="Claude">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tabuto83">
+  <meta name="twitter:title" content="My reading map and Calibre with simple-calibre-mcp">
+  <meta name="twitter:description" content="A Claude project for my reading map, memory on MemServer, and simple-calibre-mcp, an MCP server that brings Calibre metadata into reading suggestions.">
+  <meta name="twitter:image" content="https://francescodidio.com/assets/img/og-image.png">
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- Performance: preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../assets/css/main.css?v=20261128">
+  <!-- Google Consent Mode v2 — default PRIMA di qualsiasi script GA -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage:    'denied',
+      ad_storage:           'denied',
+      ad_user_data:         'denied',
+      ad_personalization:   'denied',
+      functionality_storage:'granted',
+      security_storage:     'granted',
+      wait_for_update: 500
+    });
+  </script>
+  <!-- Theme: deve stare in <head> per evitare FOUC -->
+  <script src="../../assets/js/theme.js"></script>
+  <script src="../../assets/js/i18n.js"></script>
+  <!-- JSON-LD: Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "A reading map that knows what's on my shelves: simple-calibre-mcp",
+    "description": "A Claude project for my reading map, memory on MemServer, and simple-calibre-mcp, an MCP server that brings Calibre metadata into reading suggestions.",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "inLanguage": "en",
+    "articleSection": "AI",
+    "keywords": "MCP, Model Context Protocol, Calibre, SQLite, FTS5, Claude, homelab, reading",
+    "wordCount": 1790,
+    "timeRequired": "PT9M",
+    "image": "https://francescodidio.com/assets/img/og-image.png",
+    "author": {
+      "@type": "Person",
+      "name": "Francesco di Dio",
+      "url": "https://francescodidio.com"
+    },
+    "publisher": {
+      "@type": "Person",
+      "name": "Francesco di Dio",
+      "url": "https://francescodidio.com"
+    },
+    "url": "https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html"
+    },
+    "isPartOf": {
+      "@type": "Blog",
+      "name": "Articles — Francesco di Dio",
+      "url": "https://francescodidio.com/articles.html"
+    },
+    "translationOfWork": {
+      "@type": "Article",
+      "url": "https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html"
+    }
+  }
+  </script>
+  <!-- JSON-LD: Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://francescodidio.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https://francescodidio.com/articles.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "My reading map and Calibre with simple-calibre-mcp",
+        "item": "https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100 antialiased" data-i18n-page="post">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav
+    aria-label="Main navigation"
+    class="sticky top-0 z-50 bg-white/90 dark:bg-gray-950/90 backdrop-blur border-b border-gray-200 dark:border-gray-800"
+  >
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo / nome -->
+        <a href="/" class="text-lg font-bold tracking-tight hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+          Francesco di Dio
+        </a>
+
+        <!-- Link navigazione desktop -->
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.home">← Home</a>
+          <a href="/articles.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.articles">Articles</a>
+          <a href="/cv.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.cv">Resume</a>
+        </div>
+
+        <!-- Destra: toggle tema + lingua + hamburger -->
+        <div class="flex items-center gap-2">
+
+          <!-- Toggle dark/light -->
+          <button
+            id="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Switch to dark theme"
+            class="p-2 rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          >
+            <svg class="dark:hidden w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+            </svg>
+            <svg class="hidden dark:block w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+            </svg>
+          </button>
+
+          <!-- Language toggle -->
+          <button id="lang-toggle" onclick="toggleLang()" data-i18n-label="lang.toggle.label" aria-label="Passa all'italiano" class="px-2 py-1 rounded text-xs font-semibold border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition"><span data-lang-label>IT</span></button>
+
+          <!-- Hamburger mobile -->
+          <button
+            id="nav-toggle"
+            onclick="document.getElementById('nav-mobile').classList.toggle('hidden')"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-mobile"
+            class="md:hidden p-2 rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+          >
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu mobile -->
+      <div id="nav-mobile" class="hidden md:hidden pb-4">
+        <div class="flex flex-col gap-3 text-sm font-medium pt-2 border-t border-gray-200 dark:border-gray-800">
+          <a href="/" onclick="document.getElementById('nav-mobile').classList.add('hidden')" class="py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.home">← Home</a>
+          <a href="/articles.html" onclick="document.getElementById('nav-mobile').classList.add('hidden')" class="py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.articles">Articles</a>
+          <a href="/cv.html" onclick="document.getElementById('nav-mobile').classList.add('hidden')" class="py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.nav.cv">Resume</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN
+  ═══════════════════════════════════════════ -->
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
+        <li>
+          <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="breadcrumb.home">Home</a>
+        </li>
+        <li aria-hidden="true" class="text-gray-300 dark:text-gray-700">/</li>
+        <li>
+          <a href="/articles.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="breadcrumb.articles">Articles</a>
+        </li>
+        <li aria-hidden="true" class="text-gray-300 dark:text-gray-700">/</li>
+        <li class="font-medium text-gray-700 dark:text-gray-300" aria-current="page">
+          My reading map and Calibre with simple-calibre-mcp
+        </li>
+      </ol>
+    </nav>
+
+    <article>
+
+      <!-- ─── HEADER ARTICOLO ─── -->
+      <header class="mb-10 pb-8 border-b border-gray-200 dark:border-gray-800">
+
+        <!-- Categoria + tag -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 dark:bg-brand-900/60 dark:text-brand-300">AI</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">MCP</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Calibre</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Homelab</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">Claude</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+          A reading map that knows what's on my shelves: <code class="font-mono text-[0.8em] align-middle">simple-calibre-mcp</code>
+        </h1>
+
+        <!-- Meta: data + tempo di lettura -->
+        <p class="text-sm text-gray-500 dark:text-gray-400 mb-5">
+          <time datetime="2026-12-09" data-i18n="post.calibre.date">December 9, 2026</time>
+          <span aria-hidden="true"> · </span>
+          <span data-i18n="post.calibre.reading">9 min read</span>
+        </p>
+
+        <!-- Abstract -->
+        <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+          For a few months I have kept the map of my reading in a Claude project, with its memory on my home MemServer. One piece was missing: knowing which books I already own. So I wrote simple-calibre-mcp, an MCP server that reads the metadata of my Calibre library without ever opening the books.
+        </p>
+      </header>
+
+      <!-- ─── CORPO ─── -->
+      <section class="article-body">
+
+        <p>I read a lot, and for years I have done it in no particular order: Russian classics, weird fiction, popular science, the history of the ancient Near East, mythology. A few months ago I decided to bring some order to it, and instead of a spreadsheet I opened a project in Claude.</p>
+        <p>In this article I describe how that project works, how it relies on the MemServer I wrote about in <a href="/post/en/memoria-condivisa-agenti-mcp.html">a previous article</a>, and how I connected it to my Calibre library with <strong>simple-calibre-mcp</strong>, a small MCP server I wrote for the purpose. The code is public on GitHub: <a href="https://github.com/tabuto/simple-calibre-mcp" target="_blank" rel="noopener noreferrer">tabuto/simple-calibre-mcp</a>.</p>
+        <h2>The «Letture» Claude project</h2>
+        <p>On claude.ai a project is a container of conversations that share documents and instructions. Mine is called <em>Letture</em> ("Readings") and has a precise purpose: to keep the map of what I have read and a reasoned list of what I might read next.</p>
+        <p>The map is organized by <strong>threads</strong>, that is, thematic areas: Russian fiction, the fantastic and weird fiction, dystopian fiction, ancient mythology and epic, popular science, fantastic and allegorical fiction in the vein of Calvino and Borges, and so on, about twenty in all. Each book has a title, an author, a thread, a status («in mappa» if I have read it, «proposta» if it is a suggestion still to read) and, since November, a <strong>rating from 1 to 5</strong>. The rating is not there to build rankings: it helps Claude understand which suggestions make sense for me.</p>
+        <p>Day-to-day use is a conversation. I write «I read Zamyatin's <em>Noi</em> (<em>We</em>) and Leskov's <em>Il viaggiatore incantato</em> (<em>The Enchanted Wanderer</em>)» and Claude updates the map; I add «<em>We</em> 2, Leskov 3» and it records the ratings. I ask «I was leaning towards <em>The Magic Mountain</em>, what do you suggest?» and get suggestions that take into account my strongest threads, my high ratings and the obvious gaps.</p>
+        <h2>Where the map lives</h2>
+        <p>The map exists in three places, each with a different role.</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Where</th>
+        <th>What it holds</th>
+        <th>What it is for</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><strong>Project documents</strong></td>
+        <td>The map and the suggestions in Markdown, by thread</td>
+        <td>Immediate context for every conversation in the project</td>
+        </tr>
+        <tr>
+        <td><strong>Google Sheet «Mappa letture»</strong></td>
+        <td>A <em>Titoli</em> sheet (title, author, thread, status, notes, rating) and a <em>Filoni</em> sheet with computed counts</td>
+        <td>The source of truth, readable and editable even without Claude</td>
+        </tr>
+        <tr>
+        <td><strong>MemServer</strong></td>
+        <td>One fact per thread, plus one fact for each added book and each rating</td>
+        <td>Shared memory: the map is available outside the project too, in Claude Code or from my phone</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>When I add a book, Claude updates all three. The Drive sheet is read through the Google Drive connector; to write it, since the connector cannot edit cells, Claude uses the browser through the Claude in Chrome extension, or a small Apps Script endpoint I published to add a book with title, author, thread, status and notes. On the MemServer it writes with <code>remember_fact</code>, with tags such as <code>letture</code>, <code>mappa-letture</code> and the author's name.</p>
+        <p>The MemServer is what makes the map portable. If in a Claude Code session I ask «what rating did I give Leskov?», the answer comes from there, without opening the project.</p>
+        <h2>The missing piece: what I already own</h2>
+        <p>The map knows what I have read, but not what I own. Claude's suggestions were good, but theoretical: it would suggest a book without knowing it was already in my library, or recommend an author of whom I had three titles I had never opened.</p>
+        <p>And there was a subtler problem. Right while I was asking for suggestions, Claude recommended Meyrink's <em>The Golem</em> as a «safe choice», because I had read three other books by Meyrink. I had read <em>The Golem</em>: it was simply missing from the map. A map compiled from memory has holes, and without a comparison against the books I actually have there is no way to find them.</p>
+        <p>My ebooks live in <a href="https://calibre-ebook.com/" target="_blank" rel="noopener noreferrer">Calibre</a>, on the HP 650, the 2012 laptop that serves as my home server. I wanted Claude to be able to query that library.</p>
+        <h2>Why a new server</h2>
+        <p>Before writing any code I looked at the existing MCP servers for Calibre. There are several, but none met the constraint I cared about most: <strong>do not index the content of the books.</strong> Some build a vector index of the texts for semantic search, others rely on Calibre's full-text search, which requires indexing every book. On a 2012 Pentium, and for my purpose, that is wasted work: to reason about suggestions, title, author, series, tags and publisher are enough.</p>
+        <p>There was also a practical problem: some titles in my library have broken encoding, with sequences like <code>PerchÃ©</code> instead of <code>Perché</code>. An exact search never finds them.</p>
+        <h2>How <code>simple-calibre-mcp</code> works</h2>
+        <p>Calibre keeps all metadata in a single SQLite database, <code>metadata.db</code>. It is the only file simple-calibre-mcp reads, and it opens it read-only: it cannot modify the library even by mistake, and it never opens the book files.</p>
+        <ol>
+        <li><strong>Separate index.</strong> At startup the server reads the metadata and builds a small SQLite FTS5 index in a separate file of a few MB. The indexed columns are chosen in the <code>.env</code> file: by default title, authors, series, tags and publisher.</li>
+        <li><strong>Text repair.</strong> Before indexing, every field goes through <a href="https://github.com/rspeer/python-ftfy" target="_blank" rel="noopener noreferrer">ftfy</a>, which repairs mojibake and HTML entities, and through a normalization that strips accents and case. The original title is kept, and a tool lists the malformed ones to fix in Calibre.</li>
+        <li><strong>Interval-based updates.</strong> My library rarely changes, so the server does not check it on every request. Two <code>.env</code> variables drive the check: <code>CALIBRE_MCP_CHECK_TTL_MS</code> is the minimum interval between two checks (24 hours by default), and <code>CALIBRE_MCP_LAST_CHECK_MS</code> is the time of the last one, which the server writes back to <code>.env</code> at every check so it survives restarts. Until the interval has passed, <code>metadata.db</code> is not even looked at. After adding books in Calibre, the <code>refresh_index</code> tool forces the check right away. If the library has changed, the index is rebuilt in a temporary file and swapped in atomically.</li>
+        <li><strong>Three-level search.</strong> First by whole words and prefixes, ranked by relevance with bm25; then by substrings, with a second trigram index; finally, only if nothing was found, by title similarity.</li>
+        </ol>
+        <p>The last point is what makes the difference with imperfect titles:</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Search</th>
+        <th>Level</th>
+        <th>Finds</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>perche leggere</code></td>
+        <td>words</td>
+        <td><em>Perché leggere i classici</em>, even though the database says <code>PerchÃ©</code></td>
+        </tr>
+        <tr>
+        <td><code>incant</code></td>
+        <td>words (prefix)</td>
+        <td><em>Il viaggiatore incantato</em></td>
+        </tr>
+        <tr>
+        <td><code>aggiatore</code></td>
+        <td>substring</td>
+        <td><em>Il viaggiatore incantato</em></td>
+        </tr>
+        <tr>
+        <td><code>montana incantata</code></td>
+        <td>similar</td>
+        <td><em>La montagna incantata</em>, despite the typo</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>The server exposes six tools to agents:</p>
+        <table>
+        <thead>
+        <tr>
+        <th>Tool</th>
+        <th>What it does</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+        <td><code>search_books</code></td>
+        <td>Search the metadata, optionally restricted to some columns (authors only, titles only…)</td>
+        </tr>
+        <tr>
+        <td><code>get_book</code></td>
+        <td>All the metadata of a book, description included</td>
+        </tr>
+        <tr>
+        <td><code>recent_books</code></td>
+        <td>The books most recently added to the library</td>
+        </tr>
+        <tr>
+        <td><code>malformed_titles</code></td>
+        <td>Titles with broken encoding and their repaired version</td>
+        </tr>
+        <tr>
+        <td><code>index_status</code></td>
+        <td>Index status: indexed columns, build time and last check</td>
+        </tr>
+        <tr>
+        <td><code>refresh_index</code></td>
+        <td>Checks the library now, ignoring the interval, and rebuilds the index if it changed</td>
+        </tr>
+        </tbody>
+        </table>
+        <p>The configuration lives in a <code>.env</code> file, kept out of the repository:</p>
+        <pre><code>CALIBRE_MCP_DB_PATH=&quot;/path/Calibre Library/metadata.db&quot;
+CALIBRE_MCP_FIELDS=title,authors,series,tags,publisher
+CALIBRE_MCP_CHECK_TTL_MS=86400000
+CALIBRE_MCP_PORT=8766
+</code></pre>
+        <p>The server speaks MCP over streamable HTTP and rejects requests with an unknown <code>Host</code> header, as protection against DNS rebinding. The code is a single Python file with three dependencies: the MCP SDK, ftfy and python-dotenv.</p>
+        <h2>Map and library together</h2>
+        <p>With simple-calibre-mcp connected, Claude has three sources in the same conversation: the MemServer and the sheet say what I have read, in which thread and with what rating; simple-calibre-mcp says what I own. Crossing them changes the nature of the suggestions: no longer «what you could read», but «what is worth reading among the books you already have». Some examples of use.</p>
+        <p><strong>Suggestions already on the shelf.</strong> For every title with status «proposta», Claude searches Calibre and tells me which ones I own. Typical question: <em>which of my suggestions can I start tonight?</em></p>
+        <p><strong>Going deeper into the authors I love.</strong> From the map it takes the authors I rated 5, such as Kafka, Buzzati, Bulgakov, Melville and Conrad, and searches Calibre, among authors only, for their works that are not marked as read. Typical question: <em>what do I have by Buzzati besides The Tartar Steppe?</em></p>
+        <p><strong>Recovering forgotten reads.</strong> This is the <em>Golem</em> case: Claude compares the library with the map and asks me, thread by thread, «have you read this one?». The confirmed ones go into the sheet and the MemServer; the others become suggestions already at hand.</p>
+        <p><strong>Sorting new purchases.</strong> <code>recent_books</code> shows what I added recently; Claude assigns each book to a thread and tells me which one connects best with my highly rated reads and which one fills a gap.</p>
+        <p><strong>Filling the gaps.</strong> The map has obvious gaps: few women authors, little Latin American fiction beyond Borges, no French existentialists, little twentieth-century Italian fiction. Claude searches Calibre for authors from those areas and tells me which gaps I can fill right away, without buying anything.</p>
+        <p><strong>Following series.</strong> simple-calibre-mcp knows series and volume numbers, so Claude points out the next volume of a series I have started.</p>
+        <p>In all these cases the reasoning stays with Claude and the decision stays with me. simple-calibre-mcp does one thing only: answer the question «do I have this book?» quickly and precisely.</p>
+        <h2>Limits</h2>
+        <p>Owning a book does not mean having read it. The map remains the source of truth for what I have read, Calibre for what I own, and I always confirm the reading status myself.</p>
+        <p>The titles in the map are in Italian and sometimes abbreviated, while in Calibre they may appear in another form or with broken characters. The tolerant search covers most cases, but not all of them: that is why it pays to clean up first the titles that <code>malformed_titles</code> reports.</p>
+        <p>Finally, to compare the whole map with the library, Claude currently searches title by title. It works, but a tool that takes a list of titles and returns all the matches in a single call would make the comparison much faster.</p>
+        <h2>Next steps</h2>
+        <p>For now simple-calibre-mcp is not exposed outside my home network. There are two next steps, and they follow the path already taken for the MemServer.</p>
+        <p><strong>Authentication.</strong> The server has no authentication: it only exposes metadata, read-only, but before opening it to the outside I want to protect it, with a token or a proper login.</p>
+        <p><strong>Exposure through Tailscale Funnel.</strong> An MCP connector on claude.ai is called by Anthropic's servers, not by my phone: to them, an address reachable only from the VPN does not exist. As with the MemServer, Funnel will publish over HTTPS only the simple-calibre-mcp port, so the library will be available directly in the <em>Letture</em> project on claude.ai, next to the map and the memory.</p>
+
+      </section>
+
+      <!-- ─── FOOTER ARTICOLO ─── -->
+      <footer class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-800">
+        <!-- ─── CONDIVIDI ───
+             LinkedIn e Facebook sono link normali con l'URL gia' codificato: nessuno SDK,
+             nessun iframe, nessun cookie di terze parti. Il JS serve solo a "Copia link".
+        -->
+        <div class="mb-8" data-share>
+          <h2 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3" data-i18n="post.share.title">Share this article</h2>
+          <div class="flex flex-wrap items-center gap-2">
+
+            <a
+              href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ffrancescodidio.com%2Fpost%2Fen%2Fsimple-calibre-mcp-mappa-letture.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+              data-i18n-label="post.share.linkedin.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+              LinkedIn
+            </a>
+
+            <a
+              href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ffrancescodidio.com%2Fpost%2Fen%2Fsimple-calibre-mcp-mappa-letture.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on Facebook"
+              data-i18n-label="post.share.facebook.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+              Facebook
+            </a>
+
+            <button
+              type="button"
+              data-share-copy
+              data-share-url="https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html"
+              aria-label="Copy the article link to the clipboard"
+              data-i18n-label="post.share.copy.label"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-300 hover:border-brand-400 dark:hover:border-brand-600 hover:bg-brand-50 dark:hover:bg-brand-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-950 transition-colors"
+            >
+              <svg data-share-icon class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+              </svg>
+              <svg data-share-icon-done class="hidden w-4 h-4 text-brand-600 dark:text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              <span data-share-label data-i18n="post.share.copy">Copy link</span>
+            </button>
+
+            <!-- live region per l'esito della copia -->
+            <span data-share-status role="status" aria-live="polite" class="sr-only"></span>
+          </div>
+        </div>
+
+        <nav aria-label="Article navigation" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+          <!-- nessun articolo più recente: slot vuoto, tiene l'allineamento -->
+          <span class="hidden sm:block" aria-hidden="true"></span>
+          <a href="/articles.html" class="order-first sm:order-none font-semibold text-brand-700 dark:text-brand-400 hover:underline underline-offset-4" data-i18n="post.nav.all">All articles</a>
+          <a href="memoria-condivisa-agenti-mcp.html" class="inline-flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            <span data-i18n="post.nav.older">Older article</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="border-t border-gray-200 dark:border-gray-800 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500 dark:text-gray-400">
+        <p>&copy; <span id="year"></span> Francesco di Dio — <span data-i18n="articles.footer.credit">Built with love, AI, HTML5 + Tailwind CSS</span></p>
+        <nav aria-label="Footer links" class="flex flex-wrap justify-center items-center gap-4">
+          <a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.home">Home</a>
+          <a href="/articles.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.articles">Articles</a>
+          <a href="/cv.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.cv">Resume</a>
+          <a href="/privacy-policy.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors" data-i18n="articles.footer.privacy">Privacy</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Anno dinamico -->
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <!-- Cookie Consent Banner -->
+  <!-- Condivisione articolo -->
+  <script src="../../assets/js/share.js"></script>
+
+  <script src="../../assets/js/cookie-consent.js"></script>
+</body>
+</html>
