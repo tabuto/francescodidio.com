@@ -15,9 +15,27 @@
   </url>
   <url>
     <loc>https://francescodidio.com/articles.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://francescodidio.com/post/en/simple-calibre-mcp-mappa-letture.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francescodidio.com/post/simple-calibre-mcp-mappa-letture.html"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://francescodidio.com/post/memoria-condivisa-agenti-mcp.html</loc>
